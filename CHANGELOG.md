@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added two customer review photos and ordered the gallery newest first.
+
 2026-11-10 production release: COMPLETE; owner phone acceptance: PASS.
 Code e2015e8 is committed and pushed to main. Cloudflare production deployment
 461c0ba0-e52c-4034-aadf-a300f73931dc is live at https://pstorebynamso.com/.

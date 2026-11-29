@@ -9,7 +9,10 @@
 
   function build(list) {
     grid.innerHTML = '';
-    list.forEach(function (src, idx) {
+    var newestFirst = list.slice().sort(function (first, second) {
+      return second.localeCompare(first, 'en', { numeric: true });
+    });
+    newestFirst.forEach(function (src, idx) {
       var item = document.createElement('div');
       item.className = 'proof-item';
       // keyboard / screen reader အတွက် — mouse မရှိသူတွေလည်း proof ပုံကို

@@ -1,16 +1,37 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import AnimatedDialog from "@/components/AnimatedDialog";
 import reviews from "@/data/reviews.json";
 import { useInfiniteCarousel } from "@/lib/useInfiniteCarousel";
 
-const reviewImages = reviews.images.map((path) => `/${path}`);
+import { fetchReviewsData } from "@/services/content";
+
+function newestReviews(images: string[]) {
+  return [...images]
+    .sort((first, second) => second.localeCompare(first, "en", { numeric: true }))
+    .map((path) => `/${path}`);
+}
+
+const initialReviews = newestReviews(reviews.images);
 
 export default function CustomerReviews() {
   const openerRef = useRef<HTMLButtonElement>(null);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [reviewImages, setReviewImages] = useState(initialReviews);
+  const [selected, setSelected] = useState<{ src: string; number: number } | null>(null);
   const { rowRef, move } = useInfiniteCarousel(reviewImages.length, 4000, selected === null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchReviewsData(controller.signal)
+      .then(({ images }) => {
+        if (!controller.signal.aborted) setReviewImages(newestReviews(images));
+      })
+      .catch(() => {
+        // Keep the build snapshot if the live list is unavailable.
+      });
+    return () => controller.abort();
+  }, []);
 
   return (
     <section className="customer-reviews" aria-labelledby="customer-reviews-title">
@@ -52,7 +73,7 @@ export default function CustomerReviews() {
               type="button"
               className="customer-review-card"
               key={`${setIndex}-${src}`}
-              onClick={(event) => { openerRef.current = event.currentTarget; setSelected(index); }}
+              onClick={(event) => { openerRef.current = event.currentTarget; setSelected({ src, number: index + 1 }); }}
               aria-label={`Open customer review ${index + 1}`}
               aria-hidden={setIndex !== 1}
               tabIndex={setIndex === 1 ? 0 : -1}
@@ -70,7 +91,7 @@ export default function CustomerReviews() {
         onClose={() => setSelected(null)}
         backdropClassName="customer-review-overlay"
         className="customer-review-dialog"
-        label={`Customer review ${(selected ?? 0) + 1}`}
+        label={`Customer review ${selected?.number ?? 1}`}
         returnFocusRef={openerRef}
       >
         <button
@@ -82,7 +103,7 @@ export default function CustomerReviews() {
           Close
         </button>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {selected !== null && <img src={reviewImages[selected]} alt={`Customer review ${selected + 1}`} />}
+        {selected !== null && <img src={selected.src} alt={`Customer review ${selected.number}`} />}
       </AnimatedDialog>
     </section>
   );

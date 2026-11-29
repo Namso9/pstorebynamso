@@ -1,3 +1,6 @@
+2026-11-29 Two customer review photos added. The storefront gallery orders
+photos newest first and refreshes from the panel-managed review list.
+
 2026-11-28 VPN storefront layout and logo.
 The plan dialog aligns prices and actions in desktop columns. The phone
 layout uses the existing stacked rows. XVPN uses the supplied wordmark

@@ -2,6 +2,8 @@
 
 ## Status
 
+- [x] Add the two November 28 review photos and show newest reviews first.
+
 2026-11-11 description batch 2: LIVE as 28d056a; all 25 pages verified.
 See integration/PRODUCT_DETAILS_20261111.md.
 
