@@ -1,14 +1,14 @@
 {
-  "updated": "03 Dec 2026",
+  "updated": "04 Dec 2026",
   "window_days": 7,
   "items": [
     "atom-data",
     "jumpjump",
-    "chatgpt",
     "express_vpn",
+    "chatgpt",
     "happ",
     "proton",
     "spotify_canada",
-    "zoom"
+    "myanmar-vless"
   ]
 }
