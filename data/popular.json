@@ -3,12 +3,12 @@
   "window_days": 7,
   "items": [
     "atom-data",
-    "jumpjump",
-    "express_vpn",
     "chatgpt",
+    "express_vpn",
+    "jumpjump",
     "myanmar-vless",
-    "proton",
     "nord",
+    "proton",
     "spotify_canada"
   ]
 }
