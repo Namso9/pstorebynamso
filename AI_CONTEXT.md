@@ -1,3 +1,5 @@
+2026-12-05 Added the December 5 customer photo as review 36.
+
 2026-11-29 Two customer review photos added. The storefront gallery orders
 photos newest first and refreshes from the panel-managed review list.
 

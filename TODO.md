@@ -2,6 +2,8 @@
 
 ## Status
 
+- [x] Add the December 5 photo to the review gallery.
+
 - [x] Add the two November 28 review photos and show newest reviews first.
 
 2026-11-11 description batch 2: LIVE as 28d056a; all 25 pages verified.

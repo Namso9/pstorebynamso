@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added the December 5 customer review photo.
 - Added two customer review photos and ordered the gallery newest first.
 
 2026-11-10 production release: COMPLETE; owner phone acceptance: PASS.
