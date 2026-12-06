@@ -3,12 +3,12 @@
   "window_days": 7,
   "items": [
     "atom-data",
+    "quillbot",
     "spotify_canada",
     "zoom",
     "canva",
     "chatgpt",
     "express_vpn",
-    "quillbot",
-    "happ"
+    "youtube_premium"
   ]
 }
