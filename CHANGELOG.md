@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added the December 7 customer review photo.
 - Added the December 5 customer review photo.
 - Added two customer review photos and ordered the gallery newest first.
 

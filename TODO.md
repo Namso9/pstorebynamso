@@ -2,6 +2,8 @@
 
 ## Status
 
+- [x] Add the December 7 photo to the review gallery.
+
 - [x] Add the December 5 photo to the review gallery.
 
 - [x] Add the two November 28 review photos and show newest reviews first.
