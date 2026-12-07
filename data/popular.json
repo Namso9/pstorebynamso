@@ -2,12 +2,12 @@
   "updated": "07 Dec 2026",
   "window_days": 7,
   "items": [
+    "zoom",
+    "express_vpn",
     "atom-data",
+    "chatgpt",
     "quillbot",
     "spotify_canada",
-    "zoom",
-    "chatgpt",
-    "express_vpn",
     "youtube_premium",
     "canva"
   ]
