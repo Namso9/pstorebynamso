@@ -1,14 +1,14 @@
 {
-  "updated": "07 Dec 2026",
+  "updated": "08 Dec 2026",
   "window_days": 7,
   "items": [
     "zoom",
     "chatgpt",
     "quillbot",
-    "atom-data",
     "youtube_premium",
+    "atom-data",
     "canva",
-    "prime",
-    "duolingo"
+    "duolingo",
+    "express_vpn"
   ]
 }
