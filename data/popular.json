@@ -4,11 +4,11 @@
   "items": [
     "chatgpt",
     "quillbot",
+    "spotify_us",
     "zoom",
     "zoom_business",
     "youtube_premium",
     "atom-data",
-    "express_vpn",
-    "spotify_us"
+    "express_vpn"
   ]
 }
