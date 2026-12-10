@@ -3,10 +3,10 @@
   "window_days": 7,
   "items": [
     "chatgpt",
-    "quillbot",
     "spotify_us",
     "zoom",
     "zoom_business",
+    "quillbot",
     "youtube_premium",
     "atom-data",
     "express_vpn"
