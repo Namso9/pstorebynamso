@@ -21,7 +21,6 @@ export const productImages: Record<string, string> = {
   "Lets VPN": "/product-logos/letsvpn.webp",
   "Manus AI Agent": "/product-logos/manus.png",
   "Meitu Premium": "/product-logos/meitu.webp",
-  "Myanmar Vless Key": "/product-logos/happ.webp",
   "Mytel Data": "/product-logos/mytel.webp",
   "Netflix (Phone/PC)": "/product-logos/netflix.svg",
   "Netflix (TV Plan)": "/product-logos/netflix.svg",

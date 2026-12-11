@@ -529,21 +529,6 @@
         "catalogId": "nord"
       },
       {
-        "name": "Myanmar Vless Key",
-        "desc": "Local Vless VPN key, one device.",
-        "initials": "MM",
-        "brand": "#DC2626",
-        "from": "3,000 Ks",
-        "plans": [
-          {
-            "label": "1 Month - 1 device",
-            "price": "3,000 Ks",
-            "catalogPlanId": "1_month"
-          }
-        ],
-        "catalogId": "myanmar-vless"
-      },
-      {
         "name": "Proton VPN",
         "desc": "Privacy-first VPN, one device.",
         "initials": "P",

@@ -349,6 +349,14 @@ try{
    assert.equal(result.status,409);assert.equal((await result.json()).ok,false);
    assert.equal(calls.length,count,'Paused Gemini orders must not reach Telegram or the panel');
   }
+  assert(!rows.some(p=>p.id==='myanmar-vless'),'Retired myanmar-vless must not remain in products.json');
+  assert(rows.some(p=>p.id==='happ'),'Happ VPN must remain in products.json');
+  {
+   const count=calls.length;
+   const retiredRes=await onRequestPost({request:makeRequest({product_id:'myanmar-vless',plan_id:'1_month'}),env,waitUntil:p=>pending.push(p)});
+   assert.equal(retiredRes.status,409);assert.equal((await retiredRes.json()).ok,false);
+   assert.equal(calls.length,count,'Retired myanmar-vless orders must not reach Telegram or the panel');
+  }
   const before=calls.length;
   result=await onRequestPost({request:makeRequest({product_id:'atom-data',phone:''}),env,waitUntil:p=>pending.push(p)});
   assert.equal(result.status,400);assert.equal(calls.length,before);

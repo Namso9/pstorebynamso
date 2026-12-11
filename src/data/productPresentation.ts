@@ -151,10 +151,6 @@ export const productPresentation: Record<string, { subtitle: string; imageClass:
     "subtitle": "One Device Plan",
     "imageClass": "nord-logo"
   },
-  "Myanmar Vless Key": {
-    "subtitle": "Myanmar Region \u00b7 VLESS Key",
-    "imageClass": ""
-  },
   "Proton VPN": {
     "subtitle": "Secure VPN \u00b7 Swiss Privacy",
     "imageClass": "app-info"

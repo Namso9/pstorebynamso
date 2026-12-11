@@ -339,6 +339,8 @@ export async function onRequestPost(context) {
     const productId = clean(form.get('product_id'), 60);
     // Gemini is paused, including stale forms and old plan URLs.
     if (productId === 'gemini') return json({ ok: false, error: 'Gemini is out of stock. No plans are currently available.' }, 409);
+    // Myanmar Vless Key is retired, including stale forms and old plan URLs.
+    if (productId === 'myanmar-vless') return json({ ok: false, error: 'Myanmar Vless Key is no longer available.' }, 409);
     const planId = clean(form.get('plan_id'), 60);
     const shot = form.get('screenshot');
 
