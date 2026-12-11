@@ -2,13 +2,13 @@
   "updated": "11 Dec 2026",
   "window_days": 7,
   "items": [
-    "chatgpt",
     "spotify_us",
     "zoom",
     "zoom_business",
-    "quillbot",
+    "chatgpt",
     "youtube_premium",
     "express_vpn",
+    "quillbot",
     "spotify_canada"
   ]
 }
