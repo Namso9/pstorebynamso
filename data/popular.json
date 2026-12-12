@@ -3,12 +3,12 @@
   "window_days": 7,
   "items": [
     "spotify_us",
-    "zoom_business",
     "chatgpt",
+    "zoom_business",
     "spotify_canada",
     "youtube_premium",
+    "zoom",
     "express_vpn",
-    "telegram",
-    "zoom"
+    "quillbot"
   ]
 }
