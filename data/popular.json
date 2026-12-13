@@ -2,10 +2,10 @@
   "updated": "13 Dec 2026",
   "window_days": 7,
   "items": [
-    "spotify_us",
-    "zoom_business",
-    "chatgpt",
     "spotify_canada",
+    "spotify_us",
+    "chatgpt",
+    "zoom_business",
     "youtube_premium",
     "zoom",
     "express_vpn",
