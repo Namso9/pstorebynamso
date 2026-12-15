@@ -1,14 +1,14 @@
 {
-  "updated": "14 Dec 2026",
+  "updated": "15 Dec 2026",
   "window_days": 7,
   "items": [
     "spotify_canada",
     "spotify_us",
+    "youtube_premium",
+    "atom-data",
     "chatgpt",
     "zoom_business",
-    "atom-data",
     "capcut",
-    "letsvpn",
-    "quillbot"
+    "nord"
   ]
 }
