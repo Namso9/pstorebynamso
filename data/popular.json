@@ -1,5 +1,5 @@
 {
-  "updated": "15 Dec 2026",
+  "updated": "16 Dec 2026",
   "window_days": 7,
   "items": [
     "youtube_premium",
@@ -7,8 +7,8 @@
     "atom-data",
     "nord",
     "spotify_us",
-    "zoom_business",
     "capcut",
-    "chatgpt"
+    "chatgpt",
+    "xvpn"
   ]
 }
