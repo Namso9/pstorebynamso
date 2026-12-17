@@ -3,11 +3,11 @@
   "window_days": 7,
   "items": [
     "youtube_premium",
-    "spotify_us",
-    "spotify_canada",
     "xvpn",
     "capcut",
     "nord",
+    "spotify_canada",
+    "spotify_us",
     "atom-data",
     "chatgpt"
   ]
