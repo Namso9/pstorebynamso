@@ -1,3 +1,10 @@
+2026-12-17 Catalog release for XVPN, CapCut, YouTube and Gemini.
+Use the plan ID checks in AGENTS.md. The panel operation catalog_dec17.py
+archives obsolete mappings and publishes only the tested catalog. Gemini
+ready-made accounts require no login. YouTube 1_month_cus_mail uses Invite.
+VPS panel suite 508 passed, focused bot checks 6 passed, web integration,
+typecheck, lint, build and CSP passed. See workspace STATUS.md for rollout.
+
 2026-12-07 Added the December 7 customer photo as review 37.
 
 2026-12-05 Added the December 5 customer photo as review 36.

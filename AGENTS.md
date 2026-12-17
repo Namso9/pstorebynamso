@@ -15,3 +15,14 @@
   behavior changes.
 - Preserve the pre-existing dirty worktree. Cloudflare settings, deployments,
   production replacement, commit, and push require explicit authorization.
+
+## Catalog plan IDs
+
+Before creating, editing, linking or publishing a plan, compare the product ID,
+plan ID, display name, duration text, duration in months, price and fulfillment
+against the approved offer. Check the shared database and both customer menus.
+A duration in an ID must match the offer. For example, never sell a 7-month
+plan under whole_acc_6_months. For a changed term or fulfillment, create a new
+unique mapping and retire the previous one. Keep historical order references.
+Test both the new checkout link and rejection of the retired link. Never
+publish a mismatched ID, even when inherited from a previous catalog.

@@ -90,13 +90,6 @@
           "price": "20,000 Ks",
           "id": "whole_acc_1_month",
           "bot": true
-        },
-        {
-          "name": "Whole Acc 7 Months",
-          "desc": "(2-3 Devices)",
-          "price": "110,000 Ks",
-          "id": "whole_acc_6_months",
-          "bot": true
         }
       ]
     },
@@ -330,21 +323,21 @@
         {
           "name": "3 Months",
           "desc": "Gift Link",
-          "price": "63,000 Ks",
+          "price": "70,000 Ks",
           "id": "3_months",
           "bot": true
         },
         {
           "name": "6 Months",
           "desc": "Gift Link",
-          "price": "88,000 Ks",
+          "price": "95,000 Ks",
           "id": "6_months",
           "bot": true
         },
         {
           "name": "1 Year",
           "desc": "Gift Link",
-          "price": "150,000 Ks",
+          "price": "170,000 Ks",
           "id": "1_year",
           "bot": true
         }
@@ -437,18 +430,18 @@
           "bot": true
         },
         {
-          "name": "3 Months",
-          "desc": "No Ads (Own Mail Invite)",
-          "price": "58,000 Ks",
-          "id": "3_month_cus_mail",
+          "name": "1 Month",
+          "desc": "Own Mail Invite",
+          "price": "20,000 Ks",
+          "id": "1_month_cus_mail",
           "bot": true
         },
         {
-          "name": "1 Year cus mail",
-          "desc": "No Ads (Own Mail Invite)",
-          "price": "150,000 Ks",
-          "id": "1_year_cus_mail",
-          "stock": false
+          "name": "3 Months",
+          "desc": "Ready-Made Account",
+          "price": "30,000 Ks",
+          "id": "3_months_ready",
+          "bot": true
         }
       ]
     },
@@ -690,11 +683,19 @@
       "id": "gemini",
       "category": "ai-apps",
       "name": "Gemini AI",
-      "subtitle": "Nano Banana",
+      "subtitle": "Ready-Made Account | No Warranty",
       "image": "images/gemini.svg",
       "imageClass": "app-info",
-      "modalTitle": "Gemini Pro Apply Service Fee",
-      "plans": []
+      "modalTitle": "Gemini Pro",
+      "plans": [
+        {
+          "name": "Gemini Pro - 3 Months",
+          "desc": "Ready-Made Account | No Warranty",
+          "price": "32,000 Ks",
+          "id": "pro_3_months_ready",
+          "bot": true
+        }
+      ]
     },
     {
       "id": "manus",
@@ -809,14 +810,14 @@
         {
           "name": "6 Months",
           "desc": "One Device",
-          "price": "20,000 Ks",
+          "price": "28,000 Ks",
           "id": "6_months",
           "bot": true
         },
         {
           "name": "1 Year",
           "desc": "One Device",
-          "price": "35,000 Ks",
+          "price": "45,000 Ks",
           "id": "1_year",
           "bot": true
         }
@@ -834,21 +835,21 @@
         {
           "name": "1 Month",
           "desc": "One Device",
-          "price": "19,000 Ks",
+          "price": "19,900 Ks",
           "id": "1_month",
           "bot": true
         },
         {
           "name": "6 Months",
           "desc": "2 Devices (Whole Acc)",
-          "price": "150,000 Ks",
+          "price": "163,000 Ks",
           "id": "6_months",
           "bot": true
         },
         {
           "name": "1 Year",
           "desc": "2 Devices (Whole Acc)",
-          "price": "200,000 Ks",
+          "price": "220,000 Ks",
           "id": "1_year",
           "bot": true
         }
@@ -962,24 +963,6 @@
       ]
     },
     {
-      "id": "myanmar-vless",
-      "category": "premium-vpn-apps",
-      "name": "Myanmar Vless Key",
-      "subtitle": "Myanmar Region · VLESS Key",
-      "image": "images/happ.webp",
-      "imageClass": "",
-      "modalTitle": "Myanmar Vless Key",
-      "plans": [
-        {
-          "name": "Myanmar Vpn Key",
-          "desc": "1 Month · 1 Device",
-          "price": "3,000 Ks",
-          "id": "1_month",
-          "bot": true
-        }
-      ]
-    },
-    {
       "id": "proton",
       "category": "premium-vpn-apps",
       "name": "Proton VPN",
@@ -993,6 +976,27 @@
           "desc": "One Device",
           "price": "7,000 Ks",
           "id": "1_month",
+          "bot": true
+        },
+        {
+          "name": "3 Months",
+          "desc": "VPN access",
+          "price": "20,500 Ks",
+          "id": "3_months",
+          "bot": true
+        },
+        {
+          "name": "6 Months",
+          "desc": "VPN access",
+          "price": "41,000 Ks",
+          "id": "6_months",
+          "bot": true
+        },
+        {
+          "name": "1 Year",
+          "desc": "VPN access",
+          "price": "80,000 Ks",
+          "id": "1_year",
           "bot": true
         }
       ]
@@ -1009,14 +1013,14 @@
         {
           "name": "24 GB",
           "desc": "30 Days · 8000 Atom Mins · 5000 Atom SMS",
-          "price": "15,000 Ks",
+          "price": "16,500 Ks",
           "id": "24gb_30d",
           "bot": true
         },
         {
-          "name": "130 GB",
+          "name": "135 GB",
           "desc": "30 Days - Data Only",
-          "price": "31,000 Ks",
+          "price": "32,000 Ks",
           "id": "130gb_30d",
           "bot": true
         }
@@ -1322,6 +1326,30 @@
           "desc": "One Device",
           "price": "10,000 Ks",
           "id": "1_month",
+          "bot": true
+        }
+      ]
+    },
+    {
+      "id": "xvpn",
+      "category": "premium-vpn-apps",
+      "name": "XVPN",
+      "subtitle": "VPN access for 1 device",
+      "image": "logos/vpn.svg",
+      "modalTitle": "XVPN",
+      "plans": [
+        {
+          "name": "1 Month",
+          "desc": "One Device",
+          "price": "10,000 Ks",
+          "id": "1_month",
+          "bot": true
+        },
+        {
+          "name": "1 Year",
+          "desc": "One Device",
+          "price": "90,000 Ks",
+          "id": "1_year",
           "bot": true
         }
       ]

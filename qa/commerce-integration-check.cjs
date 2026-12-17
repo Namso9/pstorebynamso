@@ -78,6 +78,13 @@ try{
    assert(formHtml.includes('Data SIM phone number') && !formHtml.includes('Preferred profile name'));
   }
  }
+ for(const [id,plan,invite] of [['gemini','pro_3_months_ready',false],['youtube_premium','1_month_cus_mail',true],['youtube_premium','3_months_ready',false],['capcut','whole_acc_1_month',false],['xvpn','1_month',false],['xvpn','1_year',false]]){
+  renderingQuery=`product=${id}&plan=${plan}`;
+  const checkout=renderToStaticMarkup(React.createElement(WebsiteOrder));
+  assert(checkout.includes('<form') && !checkout.includes('name="customer_pw"'),plan);
+  if(id==='xvpn') assert(checkout.includes('1 Month - One Device') && checkout.includes('1 Year - One Device'));
+  assert.equal(checkout.includes('type="email"'),invite,plan);
+ }
  for(const retiredPlanId of ['12_months','18_months']){
   renderingQuery=`product=gemini&plan=${retiredPlanId}`;
   const pausedHtml=renderToStaticMarkup(React.createElement(WebsiteOrder));
@@ -343,11 +350,11 @@ try{
   const retries=outageCalls.filter(c=>c.url===env.PANEL_INGEST_URL);
   assert.equal(retries.length,2);
   assert.equal(retries[0].options.body,retries[1].options.body);
-  for(const planId of ['12_months','18_months']){
+  for(const [product_id,planId] of [['gemini','12_months'],['gemini','18_months'],['capcut','whole_acc_6_months'],['youtube_premium','3_month_cus_mail'],['youtube_premium','1_year_cus_mail']]){
    const count=calls.length;
-   const result=await onRequestPost({request:makeRequest({product_id:'gemini',plan_id:planId}),env,waitUntil:p=>pending.push(p)});
+   const result=await onRequestPost({request:makeRequest({product_id,plan_id:planId}),env,waitUntil:p=>pending.push(p)});
    assert.equal(result.status,409);assert.equal((await result.json()).ok,false);
-   assert.equal(calls.length,count,'Paused Gemini orders must not reach Telegram or the panel');
+   assert.equal(calls.length,count,'Discontinued orders must not reach Telegram or the panel');
   }
   assert(!rows.some(p=>p.id==='myanmar-vless'),'Retired myanmar-vless must not remain in products.json');
   assert(rows.some(p=>p.id==='happ'),'Happ VPN must remain in products.json');

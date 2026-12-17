@@ -101,20 +101,19 @@
         "from": "from 10,000 Ks",
         "plans": [
           {
-            "label": "1 Month - our mail - monthly change",
+            "label": "1 Month our mail - No Ads (Monthly Change)",
             "price": "10,000 Ks",
-            "soldOut": true,
             "catalogPlanId": "1_month_our_mail"
           },
           {
-            "label": "3 Months - your own mail invite",
-            "price": "55,000 Ks",
-            "catalogPlanId": "3_month_cus_mail"
+            "label": "1 Month - Own Mail Invite",
+            "price": "20,000 Ks",
+            "catalogPlanId": "1_month_cus_mail"
           },
           {
-            "label": "1 Year - your own mail invite",
-            "price": "150,000 Ks",
-            "catalogPlanId": "1_year_cus_mail"
+            "label": "3 Months - Ready-Made Account",
+            "price": "30,000 Ks",
+            "catalogPlanId": "3_months_ready"
           }
         ],
         "catalogId": "youtube_premium"
@@ -276,11 +275,17 @@
       },
       {
         "name": "Gemini AI",
-        "desc": "Google's most capable AI on your own Gmail.",
+        "desc": "Gemini Pro ready-made account, no warranty.",
         "logo": "/logos/gemini.svg",
         "brand": "#4E82EE",
-        "from": "Out of stock",
-        "plans": [],
+        "from": "32,000 Ks",
+        "plans": [
+          {
+            "label": "Gemini Pro - 3 Months - Ready-Made Account | No Warranty",
+            "price": "32,000 Ks",
+            "catalogPlanId": "pro_3_months_ready"
+          }
+        ],
         "catalogId": "gemini"
       },
       {
@@ -714,14 +719,9 @@
         "from": "from 20,000 Ks",
         "plans": [
           {
-            "label": "1 Month - whole acc (2-3 devices)",
+            "label": "Whole Acc 1 Month - (2-3 Devices)",
             "price": "20,000 Ks",
             "catalogPlanId": "whole_acc_1_month"
-          },
-          {
-            "label": "7 Months - whole acc (2-3 devices)",
-            "price": "110,000 Ks",
-            "catalogPlanId": "whole_acc_6_months"
           }
         ],
         "catalogId": "capcut"

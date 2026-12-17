@@ -333,15 +333,21 @@ export async function onRequestPost(context) {
     const profileName = clean(form.get('profile_name'), 60);
     const devices = clean(form.get('devices'), 100);
     const customerMail = clean(form.get('customer_mail'), 120);
-    const customerPw = clean(form.get('customer_pw'), 100);
+    const customerPw = form.get('product_id') === 'gemini' ? '' : clean(form.get('customer_pw'), 100);
     const note = clean(form.get('note'), 300);
     const phone = clean(form.get('phone'), 20);
     const productId = clean(form.get('product_id'), 60);
-    // Gemini is paused, including stale forms and old plan URLs.
-    if (productId === 'gemini') return json({ ok: false, error: 'Gemini is out of stock. No plans are currently available.' }, 409);
     // Myanmar Vless Key is retired, including stale forms and old plan URLs.
     if (productId === 'myanmar-vless') return json({ ok: false, error: 'Myanmar Vless Key is no longer available.' }, 409);
     const planId = clean(form.get('plan_id'), 60);
+    const availablePlans = {
+      gemini: ['pro_3_months_ready'],
+      capcut: ['whole_acc_1_month'],
+      youtube_premium: ['1_month_our_mail', '1_month_cus_mail', '3_months_ready'],
+    };
+    if (Object.hasOwn(availablePlans, productId) && !availablePlans[productId].includes(planId)) {
+      return json({ ok: false, error: 'This plan is no longer available.' }, 409);
+    }
     const shot = form.get('screenshot');
 
     if (form.has('contact_method') && !['telegram', 'viber'].includes(contactMethod)) {
@@ -374,7 +380,7 @@ export async function onRequestPost(context) {
     if (contactMethod && netflixPhone && (devices.length < 2 || /tv|box/i.test(devices))) {
       return json({ ok: false, error: 'Phone, tablet or computer required' }, 400);
     }
-    if (contactMethod && (MAIL_PRODUCTS.includes(productId) || planId.includes('cus_mail')) &&
+    if ((contactMethod || productId === 'youtube_premium') && (MAIL_PRODUCTS.includes(productId) || planId.includes('cus_mail')) &&
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerMail)) {
       return json({ ok: false, error: 'Valid email required' }, 400);
     }

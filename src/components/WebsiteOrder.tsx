@@ -70,7 +70,7 @@ export default function WebsiteOrder() {
   const planIndex=item?.product.plans.findIndex(p=>p.id===planId) ?? -1;
   const selectedPlan=item?.product.plans[planIndex] || baseline?.product.plans.find(p=>p.id===planId);
   const order=item && selectedPlan ? {...item,plan:selectedPlan} : null;
-  const productUnavailable=Boolean(liveItem && liveItem.product.plans.length===0);
+  const productUnavailable=Boolean(liveItem && (!liveItem.product.plans.length || (planId && !selectedPlan)));
   const available=Boolean(liveItem?.product.plans.some(p=>p.id===planId && !p.soldOut && !p.contact));
   const [engaged,setEngaged]=useState(false);
   const [payment, setPayment] = useState(paymentMethods[0].name);
@@ -86,9 +86,8 @@ export default function WebsiteOrder() {
   const screenshotInput = useRef<HTMLInputElement>(null);
   const [attachedScreenshot, setAttachedScreenshot] = useState<File | null>(null);
   const productId=item?.product.id || "";
-  const needsMail=["zoom","zoom_business","canva","duolingo"].includes(productId) || planId.includes("cus_mail") || (productId==="gemini" && planId!=="18_months");
+  const needsMail=["zoom","zoom_business","canva","duolingo"].includes(productId) || planId.includes("cus_mail");
   const needsDevices = productId === "netflix_phone";
-  const needsPassword=productId==="gemini" && planId!=="18_months";
   const field=needsMail ? {name:"email",label:"Email for your subscription",hint:"Use the email address for this subscription.",pattern:undefined} : deliveryField(slug);
   const botHref=order?.plan.bot && !order.plan.contact ? telegramCheckoutHref(catalog.settings,productId,planId) : null;
   const method = paymentMethods.find(p => p.name === payment)!;
@@ -170,7 +169,7 @@ export default function WebsiteOrder() {
   if (productUnavailable && !receipt) return <div className="info-inner website-order">
     <p className="info-eyebrow">Premium Store</p>
     <h1>{item?.product.name || "Product unavailable"}</h1>
-    <p className="order-notice" role="status">Out of stock. No plans are currently available.</p>
+    <p className="order-notice" role="status">Out of stock. This plan is unavailable.</p>
     <Link className="info-action" href="/products/">Browse available products</Link>
   </div>;
   return <div className="info-inner website-order" lang={lang === "mm" ? "my" : "en"}>
@@ -191,7 +190,7 @@ export default function WebsiteOrder() {
       </> : <p>Our team will contact you on Viber.</p>}
     </section> : <>
       <p className="info-lead">Choose your plan, pay with your preferred app, and send your order here.</p>
-      {productUnavailable && <p className="order-notice" role="status">Out of stock. No plans are currently available.</p>}
+      {productUnavailable && <p className="order-notice" role="status">Out of stock. This plan is unavailable.</p>}
       {order?.plan.contact && <p className="order-notice" role="status">Please contact the store for the current price before paying.</p>}
       <form onSubmit={submit} onInput={event => {
         if (!(event.target instanceof HTMLInputElement && event.target.name === "contact_method")) {
@@ -248,7 +247,6 @@ export default function WebsiteOrder() {
                 pattern="(?!.*(?:[Tt][Vv]|[Bb][Oo][Xx])).{2,}" title="Enter a phone, tablet or computer"
                 placeholder="For example, iPhone and laptop" />
             </label>}
-            {needsPassword && <label>Account password<input name="customer_pw" type="password" required maxLength={100} autoComplete="off" /></label>}
             <label>Note (optional)<textarea name="note" rows={3} maxLength={200} placeholder="Anything we should know about this order" /></label>
             {verification.field}
           </section>

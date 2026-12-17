@@ -37,8 +37,6 @@
       var prefilledNeedsMail = false;
       var prefilledProductId = '';
       var prefilledPlanId = '';
-      // Gemini: gmail + password optional (မဖြည့်ရင် admin ဆက်သွယ်ချိန်ပေးလို့ရ)
-      var MAIL_PW_OPTIONAL = ['gemini'];
 
       var productInput = document.getElementById('of-product');
       var mailField = document.getElementById('of-mail-field');
@@ -58,20 +56,8 @@
       var prodIdInput = document.getElementById('of-product-id');
       var planIdInput = document.getElementById('of-plan-id');
 
-      // Gemini 18-month plan က single-use activation link (auto delivery) —
-      // customer ရဲ့ Gmail/password လုံးဝ မလိုဘူး။ ဒါကြောင့် product id တင်
-      // မဟုတ်ဘဲ plan level ကိုပါ စစ်တယ် (မလိုတဲ့ Google password တောင်းမိတာ
-      // မဖြစ်စေရ)။ plan id မရှိရင် ရိုက်ထားတဲ့ စာသားကနေ ခန့်မှန်းသည်။
-      function geminiNeedsPw() {
-        var plid = (planIdInput && planIdInput.value) || '';
-        if (plid) return plid !== '18_months';
-        var t = (productInput.value || '').toLowerCase();
-        return t.indexOf('18 month') === -1 && t.indexOf('link') === -1;
-      }
-
       function updateExtraFields() {
         var needMail = MAIL_REQUIRED.indexOf(currentProductId) !== -1 || planNeedsMail;
-        var isGemini = MAIL_PW_OPTIONAL.indexOf(currentProductId) !== -1 && geminiNeedsPw();
         if (needMail) {
           mailField.style.display = '';
           pwField.style.display = 'none';
@@ -79,12 +65,6 @@
           mailInput.required = true;
           mailLabel.textContent = 'Upgrade လုပ်မည့် သင့် Email *';
           mailHint.textContent = 'ဒီ product က သင့် mail ပေါ်မှာ တင်ပေးရတာမို့ Email ဖြည့်ပေးပါ။';
-        } else if (isGemini) {
-          mailField.style.display = '';
-          pwField.style.display = '';
-          mailInput.required = false;
-          mailLabel.textContent = 'Gmail (optional)';
-          mailHint.textContent = 'Gemini က သင့် Gmail + Password နဲ့ တင်ပေးရပါတယ်။ အခုမဖြည့်ချင်ရင် Admin ဆက်သွယ်လာချိန် ပေးလို့ရပါတယ်။';
         } else {
           mailField.style.display = 'none';
           pwField.style.display = 'none';

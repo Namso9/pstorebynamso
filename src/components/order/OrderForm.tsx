@@ -90,8 +90,6 @@ const MAIL_REQUIRED_PRODUCTS = new Set(["zoom", "zoom_business", "canva", "duoli
  * hand-typed "Atom 24GB" resolve to an id in this set.
  */
 const PHONE_REQUIRED_PRODUCTS = new Set(["atom-data", "mytel-data"]);
-const GEMINI_PRODUCT_ID = "gemini";
-const GEMINI_LINK_PLAN_ID = "18_months";
 const FILE_IDLE_TEXT = "Screenshot \u101b\u103d\u1031\u1038\u101b\u1014\u103a \u1014\u103e\u102d\u1015\u103a\u1015\u102b";
 /**
  * The same free-text rule the server applies in `functions/api/order.js`.
@@ -273,8 +271,6 @@ export function OrderFormCard({
   const [productText, setProductText] = useState(initialProductText);
   const [prefillActive, setPrefillActive] = useState(Boolean(initialSelection));
   const [customerMail, setCustomerMail] = useState("");
-  const [customerPw, setCustomerPw] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [payment, setPayment] = useState("");
   const [phone, setPhone] = useState("");
   const [contact, setContact] = useState("");
@@ -325,14 +321,7 @@ export function OrderFormCard({
   const phoneRequired =
     PHONE_REQUIRED_PRODUCTS.has(currentProductId) ||
     PHONE_REQUIRED_TEXT.test(productText);
-  const geminiNeedsCredentials =
-    currentProductId === GEMINI_PRODUCT_ID &&
-    (prefillActive
-      ? prefilledPlanId !== GEMINI_LINK_PLAN_ID
-      : !productText.toLowerCase().includes("18 month") &&
-        !productText.toLowerCase().includes("link"));
-  const showMailField = mailRequired || geminiNeedsCredentials;
-  const showPasswordField = geminiNeedsCredentials;
+  const showMailField = mailRequired;
   const showOutOfStock = prefillActive && activePrefill?.plan?.stock === false;
 
   if (result.status === "success") {
@@ -395,19 +384,9 @@ export function OrderFormCard({
     const nextNeedsPhone =
       PHONE_REQUIRED_PRODUCTS.has(nextProductId) ||
       PHONE_REQUIRED_TEXT.test(value);
-    const nextNeedsGeminiCredentials =
-      nextProductId === GEMINI_PRODUCT_ID &&
-      (restoredPrefill
-        ? nextPlanId !== GEMINI_LINK_PLAN_ID
-        : !value.toLowerCase().includes("18 month") &&
-          !value.toLowerCase().includes("link"));
 
     if (!nextNeedsPhone) setPhone("");
-    if (!nextNeedsMail && !nextNeedsGeminiCredentials) setCustomerMail("");
-    if (!nextNeedsGeminiCredentials) {
-      setCustomerPw("");
-      setShowPassword(false);
-    }
+    if (!nextNeedsMail) setCustomerMail("");
   };
 
   const updateFile = (event: ChangeEvent<HTMLInputElement>) => {
@@ -443,8 +422,6 @@ export function OrderFormCard({
     setProductText("");
     setPrefillActive(false);
     setCustomerMail("");
-    setCustomerPw("");
-    setShowPassword(false);
     setPayment("");
     setPhone("");
     setContact("");
@@ -616,35 +593,11 @@ export function OrderFormCard({
             onChange={(event) => setCustomerMail(event.target.value)}
           />
           <p className="order-field__hint">
-            {mailRequired
-              ? "\u1012\u102e product \u1000 \u101e\u1004\u1037\u103a mail \u1015\u1031\u102b\u103a\u1019\u103e\u102c \u1010\u1004\u103a\u1015\u1031\u1038\u101b\u1010\u102c\u1019\u102d\u102f\u1037 Email \u1016\u103c\u100a\u1037\u103a\u1015\u1031\u1038\u1015\u102b\u104b"
-              : "Gemini \u1000 \u101e\u1004\u1037\u103a Gmail + Password \u1014\u1032\u1037 \u1010\u1004\u103a\u1015\u1031\u1038\u101b\u1015\u102b\u1010\u101a\u103a\u104b \u1021\u1001\u102f\u1019\u1016\u103c\u100a\u1037\u103a\u1001\u103b\u1004\u103a\u101b\u1004\u103a Admin \u1006\u1000\u103a\u101e\u103d\u101a\u103a\u101c\u102c\u1001\u103b\u102d\u1014\u103a \u1015\u1031\u1038\u101c\u102d\u102f\u1037\u101b\u1015\u102b\u1010\u101a\u103a\u104b"}
+            Enter the email address for your invitation.
           </p>
         </div>
 
-        <div className="order-field" hidden={!showPasswordField}>
-          <label htmlFor="order-password">Gmail Password (optional)</label>
-          <input
-            id="order-password"
-            name="customer_pw"
-            type={showPassword ? "text" : "password"}
-            maxLength={100}
-            placeholder="Gmail password"
-            autoComplete="off"
-            value={customerPw}
-            onChange={(event) => setCustomerPw(event.target.value)}
-          />
-          <label className="order-check" htmlFor="order-show-password">
-            <input
-              id="order-show-password"
-              type="checkbox"
-              checked={showPassword}
-              onChange={(event) => setShowPassword(event.target.checked)}
-            />
-            Password &#4117;&#4156;&#4123;&#4116;&#4154;
-          </label>
-        </div>
-
+        <input type="hidden" name="customer_pw" value="" />
         <div className="order-field">
           <label htmlFor="order-payment">&#4100;&#4157;&#4145;&#4124;&#4157;&#4158;&#4146;&#4113;&#4140;&#4152;&#4126;&#4106;&#4151;&#4154; &#4116;&#4106;&#4154;&#4152;&#4124;&#4121;&#4154;&#4152; *</label>
           <select
