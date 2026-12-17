@@ -90,13 +90,6 @@
           "price": "20,000 Ks",
           "id": "whole_acc_1_month",
           "bot": true
-        },
-        {
-          "name": "Whole Acc 7 Months",
-          "desc": "(2-3 Devices)",
-          "price": "110,000 Ks",
-          "id": "whole_acc_6_months",
-          "bot": true
         }
       ]
     },
@@ -437,18 +430,18 @@
           "bot": true
         },
         {
-          "name": "3 Months",
-          "desc": "No Ads (Own Mail Invite)",
-          "price": "58,000 Ks",
-          "id": "3_month_cus_mail",
+          "name": "1 Month",
+          "desc": "Own Mail Invite",
+          "price": "20,000 Ks",
+          "id": "1_month_cus_mail",
           "bot": true
         },
         {
-          "name": "1 Year cus mail",
-          "desc": "No Ads (Own Mail Invite)",
-          "price": "150,000 Ks",
-          "id": "1_year_cus_mail",
-          "stock": false
+          "name": "3 Months",
+          "desc": "Ready-Made Account",
+          "price": "30,000 Ks",
+          "id": "3_months_ready",
+          "bot": true
         }
       ]
     },
@@ -690,11 +683,19 @@
       "id": "gemini",
       "category": "ai-apps",
       "name": "Gemini AI",
-      "subtitle": "Nano Banana",
+      "subtitle": "Ready-Made Account | No Warranty",
       "image": "images/gemini.svg",
       "imageClass": "app-info",
-      "modalTitle": "Gemini Pro Apply Service Fee",
-      "plans": []
+      "modalTitle": "Gemini Pro",
+      "plans": [
+        {
+          "name": "Gemini Pro - 3 Months",
+          "desc": "Ready-Made Account | No Warranty",
+          "price": "32,000 Ks",
+          "id": "pro_3_months_ready",
+          "bot": true
+        }
+      ]
     },
     {
       "id": "manus",
@@ -1339,14 +1340,14 @@
       "plans": [
         {
           "name": "1 Month",
-          "desc": "1 Device",
+          "desc": "One Device",
           "price": "10,000 Ks",
           "id": "1_month",
           "bot": true
         },
         {
           "name": "1 Year",
-          "desc": "1 Device",
+          "desc": "One Device",
           "price": "90,000 Ks",
           "id": "1_year",
           "bot": true
