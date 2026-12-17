@@ -78,10 +78,11 @@ try{
    assert(formHtml.includes('Data SIM phone number') && !formHtml.includes('Preferred profile name'));
   }
  }
- for(const [id,plan,invite] of [['gemini','pro_3_months_ready',false],['youtube_premium','1_month_cus_mail',true],['youtube_premium','3_months_ready',false],['capcut','whole_acc_1_month',false],['xvpn','1_month',false],['xvpn','1_year',false]]){
+ for(const [id,plan,invite] of [['gemini','pro_3_months_ready',false],['youtube_premium','1_month_our_mail',false],['youtube_premium','1_month_cus_mail',true],['youtube_premium','3_months_ready',false],['capcut','whole_acc_1_month',false],['xvpn','1_month',false],['xvpn','1_year',false]]){
   renderingQuery=`product=${id}&plan=${plan}`;
   const checkout=renderToStaticMarkup(React.createElement(WebsiteOrder));
   assert(checkout.includes('<form') && !checkout.includes('name="customer_pw"'),plan);
+  if(plan==='1_month_our_mail') assert(checkout.includes('1 Month - Ready-Made Account - 10,000 Ks'));
   if(id==='xvpn') assert(checkout.includes('1 Month - One Device') && checkout.includes('1 Year - One Device'));
   assert.equal(checkout.includes('type="email"'),invite,plan);
  }

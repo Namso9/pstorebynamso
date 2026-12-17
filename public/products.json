@@ -423,8 +423,8 @@
       "modalTitle": "YouTube Premium",
       "plans": [
         {
-          "name": "1 Month our mail",
-          "desc": "No Ads (Monthly Change)",
+          "name": "1 Month",
+          "desc": "Ready-Made Account",
           "price": "10,000 Ks",
           "id": "1_month_our_mail",
           "bot": true

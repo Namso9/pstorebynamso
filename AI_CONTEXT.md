@@ -1,3 +1,7 @@
+2026-12-17 YouTube monthly Ready-Made Account label aligned across bot,
+panel and site. Keep plan 263, youtube_premium:1_month_our_mail, 10,000 Ks,
+manual delivery. Plan 360 remains the separate email invitation.
+
 2026-12-17 Catalog release for XVPN, CapCut, YouTube and Gemini.
 Use the plan ID checks in AGENTS.md. The panel operation catalog_dec17.py
 archives obsolete mappings and publishes only the tested catalog. Gemini
