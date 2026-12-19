@@ -1,14 +1,14 @@
 {
-  "updated": "18 Dec 2026",
+  "updated": "19 Dec 2026",
   "window_days": 7,
   "items": [
     "youtube_premium",
     "capcut",
     "xvpn",
+    "gemini",
     "nord",
     "atom-data",
-    "gemini",
-    "spotify_canada",
-    "spotify_us"
+    "chatgpt",
+    "spotify_canada"
   ]
 }
