@@ -22,6 +22,7 @@
 const GITHUB_REPO = 'Namso9/pstorebynamso';
 const GITHUB_BRANCH = 'main';
 const REVIEW_NAME_RE = /^review\d+\.(webp|jpg|jpeg|png)$/i;
+const RETIRED_MARKS = new Set(['gamma.svg', 'manus.png', 'perplexity.svg', 'stealthwriter.webp']);
 const NEW_ASSET_NAMES = new Set([
   'atom.webp',
   'mytel.webp',
@@ -53,6 +54,10 @@ function imageResponse(body, ext, source) {
 
 export async function onRequestGet({ params, request, env }) {
   const name = String(params.name || '');
+  // ASSETS can still return immutable copies from a previous deployment.
+  if (RETIRED_MARKS.has(name)) {
+    return new Response(null, { status: 301, headers: { Location: '/images/brand-logo.png' } });
+  }
   const isReview = REVIEW_NAME_RE.test(name);
   const isNewAsset = NEW_ASSET_NAMES.has(name);
   if ((!isReview && !isNewAsset) || name.includes('..')) {

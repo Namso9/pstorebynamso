@@ -11,6 +11,21 @@ import {
   LIVE_JSON_TTL_SECONDS,
 } from "../functions/_shared/live-json.js";
 
+import { onRequestGet as getImage, onRequestHead as headImage } from "../functions/images/[name].js";
+
+for (const handler of [getImage, headImage]) {
+  for (const name of ["gamma.svg", "manus.png", "perplexity.svg", "stealthwriter.webp"]) {
+    const result = await handler({ params: { name } });
+    assert.equal(result.status, 301);
+    assert.equal(result.headers.get("location"), "/images/brand-logo.png");
+  }
+  const brand = await handler({
+    params: { name: "brand-logo.png" },
+    env: { ASSETS: { fetch: () => new Response(null, { status: 200 }) } },
+  });
+  assert.equal(brand.status, 200);
+}
+
 const originalFetch = globalThis.fetch;
 const originalNow = Date.now;
 const calls = [];
