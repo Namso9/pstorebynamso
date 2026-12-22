@@ -129,7 +129,7 @@ export function isAskPricePlan(plan: CatalogPlan) {
 
   // SQLite price=0 is the bot/admin contract for "Ask Price". Older panel
   // publications exposed that sentinel as the literal string "0 Ks" instead
-  // of Gamma's contact:true shape, so the storefront accepts both forms while
+  // of the canonical contact:true shape, so the storefront accepts both forms while
   // the panel-side writer migrates future edits to the canonical shape.
   const numeric = plan.price.replace(/,/g, "").match(/-?\d+(?:\.\d+)?/)?.[0];
   return numeric !== undefined && Number(numeric) === 0;

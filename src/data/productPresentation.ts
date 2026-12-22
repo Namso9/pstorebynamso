@@ -103,25 +103,9 @@ export const productPresentation: Record<string, { subtitle: string; imageClass:
     "subtitle": "Nano Banana",
     "imageClass": "app-info"
   },
-  "Manus AI Agent": {
-    "subtitle": "AI Agent",
-    "imageClass": ""
-  },
-  "Gamma AI": {
-    "subtitle": "AI For Presentation",
-    "imageClass": "gamma-logo"
-  },
   "Super Grok AI": {
     "subtitle": "AI For Video and Real Data From X",
     "imageClass": "grok-logo"
-  },
-  "Stealth Writer AI": {
-    "subtitle": "AI For Rewrites",
-    "imageClass": "stealthwriter-logo"
-  },
-  "Perplexity AI": {
-    "subtitle": "Best AI For Research",
-    "imageClass": "perplexity-logo"
   },
   "ExpressVPN": {
     "subtitle": "One Device Plan",

@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 const groups = [
   {
     title: ["Account details", "Email \u1014\u1032\u1037 Password \u1015\u102d\u102f\u1037\u1015\u1031\u1038\u1019\u101a\u103a"],
-    products: ["Jump Jump VPN", "Let's VPN", "Happ VPN", "Proton VPN", "NordVPN", "Norton", "ChatGPT", "Super Grok", "Perplexity", "CapCut", "Picsart", "Meitu", "Tidal", "SoundCloud", "Spotify Individual", "Adobe", "QuillBot"],
+    products: ["Jump Jump VPN", "Let's VPN", "Happ VPN", "Proton VPN", "NordVPN", "Norton", "ChatGPT", "Super Grok", "CapCut", "Picsart", "Meitu", "Tidal", "SoundCloud", "Spotify Individual", "Adobe", "QuillBot"],
     send: ["Send your product, plan, and payment screenshot.", "Product \u1021\u1019\u100a\u103a\u104a Plan \u1014\u1032\u1037 \u1004\u103d\u1031\u101c\u103d\u103e\u1032 Screenshot \u1015\u102d\u102f\u1037\u1015\u1031\u1038\u1015\u102b\u104b"],
     receive: ["We send you the email and password to sign in. Keep them somewhere safe.", "\u1021\u101e\u102f\u1036\u1038\u1015\u103c\u102f\u101b\u1019\u101a\u1037\u103a Email \u1014\u1032\u1037 Password \u1000\u102d\u102f \u1015\u102d\u102f\u1037\u1015\u1031\u1038\u1015\u102b\u1019\u101a\u103a\u104b \u1021\u1032\u1012\u102b\u1014\u1032\u1037 Login \u101d\u1004\u103a\u1015\u103c\u102e\u1038 \u101e\u102f\u1036\u1038\u101c\u102d\u102f\u1037\u101b\u1015\u102b\u1015\u103c\u102e\u104b \u1014\u1031\u102c\u1000\u103a\u1019\u103e \u1015\u103c\u1014\u103a\u101e\u102f\u1036\u1038\u1016\u102d\u102f\u1037 \u101e\u102d\u1019\u103a\u1038\u1011\u102c\u1038\u1015\u1031\u1038\u1015\u102b\u104b"],
   },

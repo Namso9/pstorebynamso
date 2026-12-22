@@ -249,7 +249,7 @@
     "slug": "ai",
     "name": "AI Tools",
     "headline": "The smartest tools, one place",
-    "sub": "ChatGPT, Gemini, Grok, Perplexity and more, set up within minutes.",
+    "sub": "ChatGPT, Gemini and Grok, set up within minutes.",
     "hero": "/category/ai.jpg",
     "products": [
       {
@@ -289,36 +289,6 @@
         "catalogId": "gemini"
       },
       {
-        "name": "Manus AI Agent",
-        "desc": "An AI agent that works tasks for you, one year plan.",
-        "initials": "M",
-        "brand": "#1A1A1A",
-        "from": "Contact store",
-        "plans": [
-          {
-            "label": "1 Year - AI Agent",
-            "price": "Contact store",
-            "catalogPlanId": "1_year_5000_credits"
-          }
-        ],
-        "catalogId": "manus"
-      },
-      {
-        "name": "Gamma AI",
-        "desc": "AI slides and documents, Ultra plan.",
-        "initials": "G",
-        "brand": "#8B5CF6",
-        "from": "Contact store",
-        "plans": [
-          {
-            "label": "1 Month - Ultra plan",
-            "price": "Contact store",
-            "catalogPlanId": "1_month"
-          }
-        ],
-        "catalogId": "gamma"
-      },
-      {
         "name": "Super Grok AI",
         "desc": "xAI's Grok on the Super plan.",
         "initials": "GK",
@@ -332,47 +302,6 @@
           }
         ],
         "catalogId": "grok"
-      },
-      {
-        "name": "Stealth Writer AI",
-        "desc": "Humanize AI text. Official price 20$ a month.",
-        "initials": "SW",
-        "brand": "#334155",
-        "from": "from 50,000 Ks",
-        "plans": [
-          {
-            "label": "1 Month - Starter plan",
-            "price": "50,000 Ks",
-            "catalogPlanId": "1_month"
-          },
-          {
-            "label": "1 Month - Plus plan",
-            "price": "Contact store",
-            "soldOut": true,
-            "catalogPlanId": "1_month_2"
-          }
-        ],
-        "catalogId": "stealthwriter"
-      },
-      {
-        "name": "Perplexity AI",
-        "desc": "AI answers with sources, Pro plan.",
-        "initials": "P",
-        "brand": "#20808D",
-        "from": "from 35,000 Ks",
-        "plans": [
-          {
-            "label": "1 Month - Pro plan",
-            "price": "35,000 Ks",
-            "catalogPlanId": "1_month"
-          },
-          {
-            "label": "1 Year - Pro plan",
-            "price": "Contact store",
-            "catalogPlanId": "1_year"
-          }
-        ],
-        "catalogId": "perplexity"
       }
     ]
   },

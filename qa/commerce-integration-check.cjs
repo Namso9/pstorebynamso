@@ -17,6 +17,16 @@ const {paymentHref,telegramCheckoutHref}=require('../src/services/catalog.ts');
 const {resolveCatalogSelection}=require('../src/services/order.ts');
 const rows=buildCategoryPages(catalog).flatMap(c=>c.products);
 assert.equal(rows.length,catalog.products.length);
+const retiredAI = [
+ ['manus','1_year_5000_credits'], ['gamma','1_month'],
+ ['stealthwriter','1_month'], ['stealthwriter','1_month_2'],
+ ['perplexity','1_year'], ['perplexity','1_month'],
+];
+for(const [id,plan] of retiredAI){
+ assert(!rows.some(p=>p.id===id));
+ assert.equal(resolveCatalogSelection(catalog,id,plan),null);
+}
+for(const id of ['chatgpt','gemini','grok']) assert(rows.some(p=>p.id===id));
 for(const product of rows){
  const source=catalog.products.find(p=>p.id===product.id);
  assert.deepEqual(product.plans.map(p=>p.id),source.plans.filter(p=>p.id).map(p=>p.id));
@@ -351,7 +361,7 @@ try{
   const retries=outageCalls.filter(c=>c.url===env.PANEL_INGEST_URL);
   assert.equal(retries.length,2);
   assert.equal(retries[0].options.body,retries[1].options.body);
-  for(const [product_id,planId] of [['gemini','12_months'],['gemini','18_months'],['capcut','whole_acc_6_months'],['youtube_premium','3_month_cus_mail'],['youtube_premium','1_year_cus_mail']]){
+  for(const [product_id,planId] of [...retiredAI,['gemini','12_months'],['gemini','18_months'],['capcut','whole_acc_6_months'],['youtube_premium','3_month_cus_mail'],['youtube_premium','1_year_cus_mail']]){
    const count=calls.length;
    const result=await onRequestPost({request:makeRequest({product_id,plan_id:planId}),env,waitUntil:p=>pending.push(p)});
    assert.equal(result.status,409);assert.equal((await result.json()).ok,false);

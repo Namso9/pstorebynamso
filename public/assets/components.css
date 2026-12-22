@@ -611,11 +611,11 @@
 .app-logo { width: 56px; height: 56px; object-fit: contain; opacity: 1; }
 
 /* white-asset logos — need to stay light on the glass tile */
-.gamma-logo, .tidal-logo { filter: brightness(0) invert(1); }
+.tidal-logo { filter: brightness(0) invert(1); }
 
 /* dark brand marks — original logo on a light squircle plate (iOS-style) */
 .adobe-logo, .picsart-logo, .peacock-logo,
-.chatgpt-logo, .grok-logo, .perplexity-logo {
+.chatgpt-logo, .grok-logo {
     background: linear-gradient(145deg, #ffffff, #e9eef4) !important;
     padding: 8px;
     border-radius: 13px;

@@ -261,17 +261,14 @@ html.theme-light .app-item img {
 /* logo plates forced white via !important in components.css — re-tint
    so they don't read as flat white squares on the light cards */
 html.theme-light .adobe-logo, html.theme-light .picsart-logo, html.theme-light .peacock-logo,
-html.theme-light .chatgpt-logo, html.theme-light .grok-logo, html.theme-light .perplexity-logo,
+html.theme-light .chatgpt-logo, html.theme-light .grok-logo,
 html.theme-light .disney-logo, html.theme-light .hiddify-logo, html.theme-light .jumpjump-logo,
 html.theme-light .nord-logo {
     background: linear-gradient(145deg, #f8fafc, #e9eef5) !important;
     border-color: rgba(15, 23, 42, 0.07) !important;
 }
-/* gamma/tidal ship white-forced via filter in components.css — a CSS filter
-   flattens the element's OWN background too, so a dark plate can never show
-   through it. Drop the filter instead: both marks are natively dark (tidal
-   black, gamma navy) and sit fine on the light tile plate. */
-html.theme-light .gamma-logo, html.theme-light .tidal-logo { filter: none; }
+/* Restore the dark Tidal mark on light tiles. */
+html.theme-light .tidal-logo { filter: none; }
 /* CTA buttons on tiles: solid premium blue */
 html.theme-light .view-plans-btn { box-shadow: 0 6px 16px rgba(31, 111, 235, 0.22); }
 html.theme-light .view-plans-btn:hover { box-shadow: 0 10px 22px rgba(31, 111, 235, 0.30); }

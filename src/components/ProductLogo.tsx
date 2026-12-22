@@ -12,7 +12,6 @@ export default function ProductLogo({ product }: { product: CategoryProduct }) {
   const image = productImages[product.name] || product.logo;
   const classes = [
     productPresentation[product.name]?.imageClass,
-    product.name === "Manus AI Agent" ? "manus-logo" : "",
     image && fullBleedImages.has(image.split("/").pop() || "") ? "fullbleed-logo" : "",
   ].filter(Boolean).join(" ");
 

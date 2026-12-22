@@ -7,7 +7,7 @@ import { STR, useLang } from "@/lib/i18n";
 import styles from "./FinderScene.module.css";
 
 const selections = [
-  { category: "AI Tools", names: ["ChatGPT Plus", "Gemini AI", "Perplexity AI"] },
+  { category: "AI Tools", names: ["ChatGPT Plus", "Gemini AI", "Super Grok AI"] },
   { category: "Music", names: ["Spotify (Canada Region)", "Tidal", "SoundCloud"] },
   { category: "VPN Premium", names: ["Proton VPN", "Jump Jump VPN", "ExpressVPN"] },
   { category: "Streaming", names: ["Netflix (TV Plan)", "Disney+", "YouTube Premium"] },

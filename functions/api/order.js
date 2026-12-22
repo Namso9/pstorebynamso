@@ -339,6 +339,10 @@ export async function onRequestPost(context) {
     const productId = clean(form.get('product_id'), 60);
     // Myanmar Vless Key is retired, including stale forms and old plan URLs.
     if (productId === 'myanmar-vless') return json({ ok: false, error: 'Myanmar Vless Key is no longer available.' }, 409);
+    if (['stealthwriter', 'perplexity', 'manus', 'gamma'].includes(productId.toLowerCase()) ||
+        /^(?:stealth[ -]?writer|perplexity|manus|gamma)\b/i.test(product)) {
+      return json({ ok: false, error: 'This product is no longer available.' }, 409);
+    }
     const planId = clean(form.get('plan_id'), 60);
     const availablePlans = {
       gemini: ['pro_3_months_ready'],

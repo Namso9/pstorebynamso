@@ -1,3 +1,6 @@
+2026-12-22 Four AI products retired across listings, FAQs, search, popular
+items and order handling. The panel publishes the matching catalog.
+
 2026-12-17 YouTube monthly Ready-Made Account label aligned across bot,
 panel and site. Keep plan 263, youtube_premium:1_month_our_mail, 10,000 Ks,
 manual delivery. Plan 360 remains the separate email invitation.

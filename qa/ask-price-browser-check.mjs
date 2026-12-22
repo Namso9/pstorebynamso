@@ -6,9 +6,8 @@ import path from "node:path";
 
 const chromeBinary = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const origin = process.argv[2] || "http://127.0.0.1:8791";
-const productId = process.argv[3] || "manus";
-const planId = process.argv[4] || "1_year_5000_credits";
-const expectedTitle = process.argv[5] || "Manus";
+const [, , , productId, planId, expectedTitle] = process.argv;
+assert(productId && planId && expectedTitle, "Supply origin, product, plan and title for an Ask Price fixture");
 const categorySlug = process.argv[6] || "ai-apps";
 const profile = await mkdtemp(path.join(tmpdir(), "pstore-ask-price-"));
 const port = 9950 + Math.floor(Math.random() * 30);
