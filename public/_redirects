@@ -59,3 +59,21 @@
 /expressvpn-location-guide /product/expressvpn/ 301
 /product/express-vpn-phone/ /product/expressvpn/ 301
 /product/express-vpn-phone /product/expressvpn/ 301
+
+# Retired AI listings and their cached assets.
+/product/gamma-ai /category/ai/ 301
+/product/gamma-ai/ /category/ai/ 301
+/product/manus-ai-agent /category/ai/ 301
+/product/manus-ai-agent/ /category/ai/ 301
+/product/perplexity-ai /category/ai/ 301
+/product/perplexity-ai/ /category/ai/ 301
+/product/stealth-writer-ai /category/ai/ 301
+/product/stealth-writer-ai/ /category/ai/ 301
+/product-logos/gamma.svg /images/brand-logo.png 301
+/images/gamma.svg /images/brand-logo.png 301
+/product-logos/manus.png /images/brand-logo.png 301
+/images/manus.png /images/brand-logo.png 301
+/product-logos/perplexity.svg /images/brand-logo.png 301
+/images/perplexity.svg /images/brand-logo.png 301
+/product-logos/stealthwriter.webp /images/brand-logo.png 301
+/images/stealthwriter.webp /images/brand-logo.png 301
