@@ -4,15 +4,15 @@
     "items": [
       {
         "q": "🤖 AI တွေက ဘာတွေ အသုံးဝင်လဲ?",
-        "a_html": "<p>\n💻 GPT — Coding & Smart Assistant\nProgramming, Coding, Error Fixing, Website/App Development စတာတွေမှာ GPT က ကောင်းပါတယ်။\nSmart Response ပေးနိုင်ပါတယ်။\n\n⚡ Gemini (Nano Banana) — Fast AI + Real-Time Data\nမြန်ဆန်တဲ့ Response လိုချင်တာ၊ Google Real-Time Data အသုံးပြုချင်တာ၊\nImage / Video Generate လုပ်ချင်တာတွေဆို Gemini ကို အသုံးပြုလို့ကောင်းပါတယ်။\n\n🤖 Manus — AI Agent Automation\nAI ကို Assistant တစ်ယောက်လို အလုပ်ခိုင်းချင်တာ၊\nResearch, Workflow, Automation Task တွေ လုပ်ခိုင်းချင်တာဆို Manus က အသုံးဝင်ပါတယ်။\n\n📊 Gamma — Presentation & Slide Design\nPresentation, Pitch Deck, Slide Design တွေကို Professional ဆန်ဆန် ဖန်တီးချင်ရင် Gamma က အရမ်းအဆင်ပြေပါတယ်။\n\n🎬 Grok — Video & X (Twitter) Real Data\nVideo Generate လုပ်တာ၊ X (Twitter) က Real-Time Trending Data တွေ ရှာချင်တာဆို Grok က ကောင်းပါတယ်။\n\n✍️ Stealth Writer — Human Style Rewrite\nAI နဲ့ရေးထားတဲ့စာတွေကို Human Writing ပိုဆန်အောင် Rewrite ပြန်လုပ်ပေးတဲ့ Tool ပါ။\nAI Detector Pass ဖြစ်စေဖို့၊ Natural Writing Style ဖြစ်စေဖို့ အသုံးများပါတယ် 🚀\n\n🔎Perplexity — Best Ai For Research And Real Data\nSource Confirm လုပ်တာ၊ Internet က Real Data တွေ ရှာချင်တာဆို Perplexity က ကောင်းပါတယ်။ Source Linkတွေပါ တစ်ခါတည်းဝင်ကြည့်လို့ရအောင်ထုတ်ပေးတာပါ။Thesis ရေးချင်တဲ့ ကျောင်းသားတွေ မရှိမဖြစ်ပါ။\n        </p>"
+        "a_html": "<p>\n💻 GPT — Coding & Smart Assistant\nProgramming, Coding, Error Fixing, Website/App Development စတာတွေမှာ GPT က ကောင်းပါတယ်။\nSmart Response ပေးနိုင်ပါတယ်။\n\n⚡ Gemini (Nano Banana) — Fast AI + Real-Time Data\nမြန်ဆန်တဲ့ Response လိုချင်တာ၊ Google Real-Time Data အသုံးပြုချင်တာ၊\nImage / Video Generate လုပ်ချင်တာတွေဆို Gemini ကို အသုံးပြုလို့ကောင်းပါတယ်။\n\n🎬 Grok — Video & X (Twitter) Real Data\nVideo Generate လုပ်တာ၊ X (Twitter) က Real-Time Trending Data တွေ ရှာချင်တာဆို Grok က ကောင်းပါတယ်။\n        </p>"
       },
       {
         "q": "ChatGPT Plus Warranty Information",
         "a_html": "<p>The ChatGPT Plus 1 Month plan is 41,000 Ks and has no warranty.</p>"
       },
       {
-        "q": "ChatGPT Plus, Super Grok ,Stealthwriter ဝယ်ရင် ဘာတွေပေးရမလဲ?",
-        "a_html": "<p>\nChatGPT , Super Grok ,Stealthwriter ဝယ်မယ်ဆို ငွေလွှဲပြီးရင်  ( <b>Private Acc</b>)  mail and pwပို့ပေးပါတယ်ဗျ။<br>\n  AI appတွေက Stock ကုန်တတ်လို့ ဝယ်ခါနီး Stock ရမရလေးမေးပေးပါခဗျ။\n        </p>"
+        "q": "ChatGPT Plus, Super Grok ဝယ်ရင် ဘာတွေပေးရမလဲ?",
+        "a_html": "<p>\nChatGPT , Super Grok ဝယ်မယ်ဆို ငွေလွှဲပြီးရင်  ( <b>Private Acc</b>)  mail and pwပို့ပေးပါတယ်ဗျ။<br>\n  AI appတွေက Stock ကုန်တတ်လို့ ဝယ်ခါနီး Stock ရမရလေးမေးပေးပါခဗျ။\n        </p>"
       },
       {
         "q": "🤖 ChatGPT Plus က Device Limit ရှိလား? Unlimited သုံးလို့ရလား?",
@@ -29,14 +29,6 @@
       {
         "q": "ChatGPT က ပြောထားတဲ့ Chat list တွေသူများကြည့်လို့ရလား?",
         "a_html": "<p>\nPrivate Acc ပါခဗျ ကြည့်မရပါ။\n        </p>"
-      },
-      {
-        "q": "Manus Ai က ဘာplanလဲ။ Creditဘယ်လောက်ပါလဲ။ ဝယ်ရင် ဘယ်လိုဝယ်ရမလဲ။",
-        "a_html": "<p>\nဝယ်မယ်ဆိုငွေလွှဲပြီးရင်mail and pwပို့ပေးပါတယ်ဗျ။ manusက order တက်မှacc ဝယ်ပေးတာမလို့ orderတင်လို့ရမရလေး အရင် မေးပေးပါခဗျ။\nCredit Plan\n• 300 refresh credits everyday\n• 4,000 credits per month\n• In-depth research for everyday tasks\n• Professional websites for standard output\n• Insightful slides for regular content\n• Task scaling with Wide Research\n• Early access to beta features\n• 20 concurrent tasks\n• 20 scheduled tasks\n        </p>"
-      },
-      {
-        "q": "Gamma Ai က ဘာplanလဲ။ Creditဘယ်လောက်ပါလဲ။ ဝယ်ရင် ဘယ်လိုဝယ်ရမလဲ။",
-        "a_html": "<p>\nဝယ်မယ်ဆိုငွေလွှဲပြီးရင်mail and pwပို့ပေးပါတယ်ဗျ။ gamma က order တက်မှacc ဝယ်ပေးတာမလို့ orderတင်လို့ရမရလေး အရင် မေးပေးပါခဗျ။\nCredit Plan\n\nFor 20× more AI usage and unlocking access to the most advanced models\nultra plan official price is 90$ per month.\nEverything in Pro, and:\n✅ Create up to 75 cards per prompt\n✅ 20,000 monthly credits\n✅ Access to the most advanced AI models (text, image, video)\n✅ Publish up to 100 custom domains\n✅ Early access to new features\n        </p>"
       }
     ]
   },
