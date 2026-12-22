@@ -698,40 +698,6 @@
       ]
     },
     {
-      "id": "manus",
-      "category": "ai-apps",
-      "name": "Manus AI Agent",
-      "subtitle": "AI Agent",
-      "image": "images/manus.png",
-      "imageClass": "",
-      "modalTitle": "Manus AI Plans",
-      "plans": [
-        {
-          "name": "1 Year",
-          "desc": "AI Agent",
-          "id": "1_year_5000_credits",
-          "contact": true
-        }
-      ]
-    },
-    {
-      "id": "gamma",
-      "category": "ai-apps",
-      "name": "Gamma AI",
-      "subtitle": "AI For Presentation",
-      "image": "images/gamma.svg",
-      "imageClass": "gamma-logo",
-      "modalTitle": "Gamma AI Plans",
-      "plans": [
-        {
-          "name": "1 Month",
-          "desc": "Ultra plan",
-          "contact": true,
-          "id": "1_month"
-        }
-      ]
-    },
-    {
       "id": "grok",
       "category": "ai-apps",
       "name": "Super Grok AI",
@@ -746,55 +712,6 @@
           "id": "1_month",
           "price": "70,000 Ks",
           "bot": true
-        }
-      ]
-    },
-    {
-      "id": "stealthwriter",
-      "category": "ai-apps",
-      "name": "Stealth Writer AI",
-      "subtitle": "AI For Rewrites",
-      "image": "images/stealthwriter.webp",
-      "imageClass": "stealthwriter-logo",
-      "modalTitle": "Stealthwriter AI Plans",
-      "plans": [
-        {
-          "name": "1 month starter plan",
-          "desc": "Starter Plan (Official Price 20$)",
-          "id": "1_month",
-          "price": "50,000 Ks",
-          "bot": true
-        },
-        {
-          "name": "1 Month",
-          "desc": "Plus Plan (Official Price 50$)",
-          "id": "1_month_2",
-          "contact": true,
-          "stock": false
-        }
-      ]
-    },
-    {
-      "id": "perplexity",
-      "category": "ai-apps",
-      "name": "Perplexity AI",
-      "subtitle": "Best AI For Research",
-      "image": "images/perplexity.svg",
-      "imageClass": "perplexity-logo",
-      "modalTitle": "Perplexity AI Plan",
-      "plans": [
-        {
-          "name": "1 Month",
-          "desc": "Pro Plan (Official Price 20$)",
-          "price": "45,000 Ks",
-          "id": "1_month",
-          "bot": true
-        },
-        {
-          "name": "1 Year",
-          "desc": "Pro Plan (Official Price 200$)",
-          "id": "1_year",
-          "contact": true
         }
       ]
     },
