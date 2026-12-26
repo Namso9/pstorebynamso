@@ -693,7 +693,7 @@
           "desc": "Ready-Made Account | No Warranty",
           "price": "32,000 Ks",
           "id": "pro_3_months_ready",
-          "bot": true
+          "stock": false
         }
       ]
     },
