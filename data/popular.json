@@ -1,14 +1,14 @@
 {
-  "updated": "26 Dec 2026",
+  "updated": "27 Dec 2026",
   "window_days": 7,
   "items": [
     "hbomax",
     "chatgpt",
     "netflix_phone",
+    "spotify_us",
     "youtube_premium",
     "capcut",
     "gemini",
-    "netflix_tv",
-    "telegram"
+    "netflix_tv"
   ]
 }
