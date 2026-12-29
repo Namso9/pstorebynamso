@@ -33,3 +33,9 @@
 /bioscope                             /bioscope-download/                301
 /bioscope/                            /bioscope-download/                301
 /bioscope-download.html               /bioscope-download/                301
+
+# Retired product pages only. Old checkout IDs must fail.
+/product/spotify-individual /category/music/ 301
+/product/spotify-individual/ /category/music/ 301
+/product/spotify-canada-region /product/spotify-random-region/ 301
+/product/spotify-canada-region/ /product/spotify-random-region/ 301

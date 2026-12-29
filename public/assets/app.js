@@ -163,6 +163,27 @@
     document.body.appendChild(wrap.firstChild);
   }
 
+  function displayPrice(plan) {
+    if (!plan.regularPrice || !plan.promotion) return esc(plan.price);
+    var end = Date.parse(plan.promotion.end);
+    if (!(Date.now() < end)) return esc(plan.regularPrice);
+    return '<span data-offer-end="' + end + '" data-regular="' + esc(plan.regularPrice) + '">' +
+      '<strong>30% OFF</strong><br><del>' + esc(plan.regularPrice) + '</del> ' +
+      esc(plan.price) + '<br><small>Through Dec 31, Myanmar time</small></span>';
+  }
+
+  function restorePrices() {
+    document.querySelectorAll('[data-offer-end]').forEach(function (element) {
+      if (Date.now() >= Number(element.dataset.offerEnd)) {
+        element.textContent = element.dataset.regular;
+        element.removeAttribute('data-offer-end');
+      }
+    });
+  }
+  document.addEventListener('visibilitychange', restorePrices);
+  var untilMidnight = Date.parse('2027-01-01T00:00:00+06:30') - Date.now();
+  if (untilMidnight > 0 && untilMidnight < 2147483647) setTimeout(restorePrices, untilMidnight);
+
   function planButtonHTML(product, plan) {
     var s = DATA.settings || {};
     if (plan.stock === false) {
@@ -170,7 +191,7 @@
         '<div class="plan-info"><span class="plan-name">' + esc(plan.name) + '</span>' +
         '<span class="plan-desc">' + esc(plan.desc) + '</span></div>' +
         '<div class="js-right">' +
-        '<span class="plan-price js-price-oos">' + esc(plan.price) + '</span>' +
+        '<span class="plan-price js-price-oos">' + displayPrice(plan) + '</span>' +
         '<span class="js-oos-tag">Out of stock</span>' +
         '</div></div>';
     }
@@ -189,7 +210,7 @@
       'data-pid="' + esc(product.id) + '" data-plid="' + esc(plan.id) + '">' +
       '<div class="plan-info"><span class="plan-name">' + esc(plan.name) + '</span>' +
       '<span class="plan-desc">' + esc(plan.desc) + '</span></div>' +
-      '<span class="plan-price">' + esc(plan.price) + '</span></button>';
+      '<span class="plan-price">' + displayPrice(plan) + '</span></button>';
   }
 
   /* ---------- Checkout-method modal (hybrid: bot + web form) ---------- */
@@ -243,7 +264,7 @@
         '<div class="checkout-summary">' +
         '<span class="plan-name">' + esc(product.name) + ' — ' + esc(plan.name) +
         (plan.desc ? ' <span class="js-dim-soft">(' + esc(plan.desc) + ')</span>' : '') + '</span>' +
-        '<span class="plan-price">' + esc(plan.price) + '</span></div>';
+        '<span class="plan-price">' + displayPrice(plan) + '</span></div>';
 
       // Telegram bot option — only when a bot mapping exists for THIS plan
       // (mapping flag = plan.bot === true, set from products.json by the panel)
@@ -276,6 +297,10 @@
       var note = botHtml ? '' :
         '<div class="checkout-note">ဒီ plan အတွက် bot auto မရသေးပါ — Website Order Form နဲ့ ဝယ်ပါ။</div>';
 
+      if (plan.delivery === 'bot_auto') {
+        webHtml = '';
+        note = botHtml ? '' : '<div class="checkout-note">Telegram checkout is currently unavailable.</div>';
+      }
       body.innerHTML = summary + botHtml + webHtml + note;
       document.getElementById('checkoutModal').style.display = 'flex';
     });
@@ -451,6 +476,10 @@
       host.style.display = '';
       // Cloudflare Pages serves clean URLs too — match /order and /order.html
       // (end-anchored so unrelated paths containing 'order' don't hit this).
+      if (plan && plan.delivery === 'bot_auto') {
+        location.replace('/order/?product=' + encodeURIComponent(pid) + '&plan=' + encodeURIComponent(plid));
+        return;
+      }
       var onOrderPage = /(^|\/)order(\.html)?$/.test(location.pathname);
       // Rebuild the query from the two validated params only — never echo the
       // raw location.search into innerHTML (HTML-injection vector).
@@ -468,7 +497,7 @@
         : '';
       host.innerHTML = '<h3><i class="fa-solid fa-cart-shopping"></i> Your Order</h3>' +
         '<p>' + esc(product.name) + (plan ? ' — ' + esc(plan.name) + (plan.desc ? ' (' + esc(plan.desc) + ')' : '') : '') + '</p>' +
-        (plan && plan.price ? '<p class="os-price">' + esc(plan.price) + '</p>' : '') +
+        (plan && plan.price ? '<p class="os-price">' + displayPrice(plan) + '</p>' : '') +
         oosHtml +
         '<p class="js-note">' + tail + '</p>';
     });

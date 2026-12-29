@@ -1,5 +1,6 @@
 "use client";
 
+import PlanPrice from "@/components/PlanPrice";
 import Link from "next/link";
 import { useDetailProducts } from "@/components/CatalogProvider";
 import { orderIdHref } from "@/lib/ordering";
@@ -28,7 +29,7 @@ export default function ProductPlanSelector({ slug }: {
           <label className={`detail-plan${selected === index ? " selected" : ""}${option.soldOut ? " sold-out" : ""}`} key={option.id}>
             <input type="radio" name="product-plan" value={index} checked={selected === index} disabled={option.soldOut} onChange={() => setSelectedId(option.id)} />
             <span><strong>{option.label}</strong>{option.soldOut && <small>Out of stock</small>}</span>
-            <b>{option.price}</b>
+            <PlanPrice plan={option} />
           </label>
         ))}
       </fieldset>

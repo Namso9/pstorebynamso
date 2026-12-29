@@ -1,5 +1,6 @@
 "use client";
 
+import PlanPrice from "@/components/PlanPrice";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
@@ -70,7 +71,8 @@ export default function WebsiteOrder() {
   const planIndex=item?.product.plans.findIndex(p=>p.id===planId) ?? -1;
   const selectedPlan=item?.product.plans[planIndex] || baseline?.product.plans.find(p=>p.id===planId);
   const order=item && selectedPlan ? {...item,plan:selectedPlan} : null;
-  const productUnavailable=Boolean(liveItem && (!liveItem.product.plans.length || (planId && !selectedPlan)));
+  const retired = !choice && ["spotify_canada", "spotify_individual", "spotify-canada-region", "spotify-individual"].includes(requested);
+  const productUnavailable=retired || Boolean(liveItem && (!liveItem.product.plans.length || (planId && !selectedPlan)));
   const available=Boolean(liveItem?.product.plans.some(p=>p.id===planId && !p.soldOut && !p.contact));
   const [engaged,setEngaged]=useState(false);
   const [payment, setPayment] = useState(paymentMethods[0].name);
@@ -80,7 +82,7 @@ export default function WebsiteOrder() {
   const [contactMethod, setContactMethod] = useState<Receipt["contactMethod"] | "">("");
   const [contactInvalid, setContactInvalid] = useState(false);
   const [receipt, setReceipt] = useState<Receipt | null>(null);
-  const verification = useCheckoutVerification(!productUnavailable && !receipt);
+  const verification = useCheckoutVerification(!productUnavailable && !receipt && !order?.plan.botAuto);
   const submissionStarted = useRef(false);
   const contactChoice = useRef<HTMLInputElement>(null);
   const screenshotInput = useRef<HTMLInputElement>(null);
@@ -102,7 +104,7 @@ export default function WebsiteOrder() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submissionStarted.current || !order || productUnavailable || (!available && !engaged)) return;
+    if (submissionStarted.current || !order || order.plan.botAuto || productUnavailable || (!available && !engaged)) return;
     if (!contactMethod) {
       setContactInvalid(true);
       contactChoice.current?.focus();
@@ -166,6 +168,21 @@ export default function WebsiteOrder() {
       setBusy(false);
     }
   }
+  if (order?.plan.botAuto && !receipt && !productUnavailable) {
+    return <div className="info-inner website-order">
+      <p className="info-eyebrow">Automatic delivery</p>
+      <h1>{order.product.name}</h1>
+      <section className="info-panel">
+        <h2>{order.plan.label}</h2>
+        <p className="order-total">Total <PlanPrice plan={order.plan} /></p>
+        {available && botHref ? <>
+          <p>Complete your purchase in Telegram. Your account details will arrive in the same private chat.</p>
+          <a className="info-action" href={botHref}>Buy in Telegram</a>
+        </> : <p className="order-notice" role="status">Out of stock. This plan is unavailable.</p>}
+        <Link href={`/product/${order.slug}/`}>View all plans</Link>
+      </section>
+    </div>;
+  }
   if (productUnavailable && !receipt) return <div className="info-inner website-order">
     <p className="info-eyebrow">Premium Store</p>
     <h1>{item?.product.name || "Product unavailable"}</h1>
@@ -201,7 +218,7 @@ export default function WebsiteOrder() {
           <section className="info-panel"><h2>1. Your plan</h2>
             <label>Product<select name="product_id" required value={slug} onChange={event => { const next=detailProducts.find(p=>p.slug===event.target.value); setChoice({slug:event.target.value,planId:next?.product.plans[0]?.id || ""}); setBaseline(null); setEngaged(false); }}><option value="">Choose a product</option>{detailProducts.map(p => <option value={p.slug} key={p.slug} disabled={!p.product.plans.length}>{p.product.name}{!p.product.plans.length ? " - Out of stock" : ""}</option>)}</select></label>
             {item && item.product.plans.length>0 && <label>Plan<select name="plan_id" value={planId} onChange={event => { setChoice({slug,planId:event.target.value}); setBaseline(null); setEngaged(false); }}>{item.product.plans.map((p) => <option key={p.id} value={p.id} disabled={p.soldOut}>{p.label} - {p.price}{p.soldOut ? " (Out of stock)" : ""}</option>)}</select></label>}
-            {order && <p className="order-total">Total <strong>{order.plan.price}</strong></p>}
+            {order && <p className="order-total">Total <PlanPrice plan={order.plan} /></p>}
             {order?.plan.soldOut && <p role="status">This plan is out of stock. Please choose another plan.</p>}
           </section>
           <section className="info-panel"><h2>2. Contact & delivery</h2>

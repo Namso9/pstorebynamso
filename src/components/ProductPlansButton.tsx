@@ -1,5 +1,6 @@
 "use client";
 
+import PlanPrice from "@/components/PlanPrice";
 import { useId, useRef, useState } from "react";
 import AnimatedDialog from "@/components/AnimatedDialog";
 import PlanActions from "@/components/PlanActions";
@@ -98,7 +99,7 @@ export default function ProductPlansButton({ product, className = "all-product-a
           {selected?.plans.map((plan) => (
             <div className={`catalog-plans-row${plan.soldOut ? " sold-out" : ""}`} key={plan.id}>
               <span><strong>{plan.label}</strong>{plan.soldOut && <small>Out of stock</small>}</span>
-              <b>{plan.price}</b>
+              <PlanPrice plan={plan} />
               <PlanActions product={selected} plan={plan} onChoose={() => setOpen(false)} />
             </div>
           ))}

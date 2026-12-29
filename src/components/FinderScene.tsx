@@ -8,7 +8,7 @@ import styles from "./FinderScene.module.css";
 
 const selections = [
   { category: "AI Tools", names: ["ChatGPT Plus", "Gemini AI", "Super Grok AI"] },
-  { category: "Music", names: ["Spotify (Canada Region)", "Tidal", "SoundCloud"] },
+  { category: "Music", names: ["Spotify Random Region", "Tidal", "SoundCloud"] },
   { category: "VPN Premium", names: ["Proton VPN", "Jump Jump VPN", "ExpressVPN"] },
   { category: "Streaming", names: ["Netflix (TV Plan)", "Disney+", "YouTube Premium"] },
   { category: "Creative & Work", names: ["Canva Pro", "CapCut Pro", "Zoom Pro"] },
@@ -16,7 +16,7 @@ const selections = [
 ];
 const products = categoryPages.flatMap(category => category.products);
 const displayNames: Record<string, string> = {
-  "Spotify (Canada Region)": "Spotify",
+  "Spotify Random Region": "Spotify",
   "ExpressVPN": "ExpressVPN",
   "Netflix (TV Plan)": "Netflix",
 };

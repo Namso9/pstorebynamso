@@ -3,9 +3,9 @@
 import Link from "@/components/TransitionLink";
 import { useEffect, useState } from "react";
 import { fetchPopularData } from "@/services/content";
-import { fetchCatalog } from "@/services/catalog";
+import { useLiveCatalog } from "@/components/CatalogProvider";
 import { STR, useLang } from "@/lib/i18n";
-import { resolveTrending, type TrendingData, type TrendingItem } from "@/lib/trending";
+import { resolveTrending, type TrendingItem } from "@/lib/trending";
 
 function Card({ item, rank }: { item: TrendingItem; rank: number }) {
   const lang = useLang();
@@ -34,19 +34,18 @@ function Card({ item, rank }: { item: TrendingItem; rank: number }) {
 export default function TrendingThisWeek() {
   const lang = useLang();
   const s = STR[lang].catalog;
-  const [trending, setTrending] = useState<TrendingData | null>(null);
+  const { catalog } = useLiveCatalog();
+  const [ranking, setRanking] = useState<unknown>(null);
+  const trending = resolveTrending(ranking, catalog);
 
   useEffect(() => {
     const controller = new AbortController();
     async function refresh() {
       try {
-        const [ranking, catalog] = await Promise.all([
-          fetchPopularData(controller.signal),
-          fetchCatalog(controller.signal),
-        ]);
-        if (!controller.signal.aborted) setTrending(resolveTrending(ranking, catalog));
+        const next = await fetchPopularData(controller.signal);
+        if (!controller.signal.aborted) setRanking(next);
       } catch {
-        if (!controller.signal.aborted) setTrending(null);
+        if (!controller.signal.aborted) setRanking(null);
       }
     }
     void refresh();

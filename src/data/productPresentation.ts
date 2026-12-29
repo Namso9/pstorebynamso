@@ -19,14 +19,6 @@ export const productPresentation: Record<string, { subtitle: string; imageClass:
     "subtitle": "Premium",
     "imageClass": "app-info"
   },
-  "Spotify CANADA Region": {
-    "subtitle": "Premium",
-    "imageClass": "app-info"
-  },
-  "Spotify Individual": {
-    "subtitle": "us,ca,asia mix region",
-    "imageClass": "app-info"
-  },
   "SoundCloud": {
     "subtitle": "Go+ Offline",
     "imageClass": "app-info"
@@ -175,7 +167,7 @@ export const productPresentation: Record<string, { subtitle: string; imageClass:
     "subtitle": "Premium",
     "imageClass": "app-info"
   },
-  "Spotify (Canada Region)": {
+  "Spotify Random Region": {
     "subtitle": "Premium",
     "imageClass": "app-info"
   },

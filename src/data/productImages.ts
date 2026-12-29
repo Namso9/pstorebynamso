@@ -32,7 +32,7 @@ export const productImages: Record<string, string> = {
   "Quillbot Premium": "/product-logos/quillbot.webp",
   "Snapchat+": "/product-logos/snapchat.webp",
   "SoundCloud": "/product-logos/soundcloud.svg",
-  "Spotify (Canada Region)": "/product-logos/spotify.svg",
+  "Spotify Random Region": "/product-logos/spotify.svg",
   "Spotify (US Region)": "/product-logos/spotify.svg",
   "Super Grok AI": "/product-logos/grok.svg",
   "Telegram Premium": "/product-logos/telegram.svg",

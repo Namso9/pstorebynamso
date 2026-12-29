@@ -12,14 +12,14 @@ const TRAITS = [
   "Streaming", "Learning", "Reading", "Work", "Ad-free",
 ];
 const displayName = (name: string) => name === "Netflix (TV Plan)" ? "Netflix" :
-  name === "Spotify (Canada Region)" ? "Spotify" : name;
+  name === "Spotify Random Region" ? "Spotify" : name;
 
 const meta: Record<string, { tags: string[]; alike: string[] }> = {
   "ChatGPT Plus": { tags: ["AI", "Chat", "Images"], alike: ["Gemini AI", "Zoom Pro"] },
-  "Netflix (TV Plan)": { tags: ["Video", "Streaming", "Ad-free"], alike: ["Spotify (Canada Region)", "Duolingo Super"] },
-  "Spotify (Canada Region)": { tags: ["Music", "Ad-free"], alike: ["Netflix (TV Plan)", "Duolingo Super"] },
+  "Netflix (TV Plan)": { tags: ["Video", "Streaming", "Ad-free"], alike: ["Spotify Random Region", "Duolingo Super"] },
+  "Spotify Random Region": { tags: ["Music", "Ad-free"], alike: ["Netflix (TV Plan)", "Duolingo Super"] },
   "Gemini AI": { tags: ["AI", "Chat", "Images"], alike: ["ChatGPT Plus", "Zoom Pro"] },
-  "Duolingo Super": { tags: ["Learning", "Ad-free"], alike: ["Spotify (Canada Region)", "Netflix (TV Plan)"] },
+  "Duolingo Super": { tags: ["Learning", "Ad-free"], alike: ["Spotify Random Region", "Netflix (TV Plan)"] },
   "Zoom Pro": { tags: ["Video", "Work"], alike: ["ChatGPT Plus", "Gemini AI"] },
 };
 

@@ -15,6 +15,7 @@
 const RAW_URL =
   'https://raw.githubusercontent.com/Namso9/pstorebynamso/main/products.json';
 
+import { priceCatalog } from '../src/lib/promotion.js';
 import {
   fetchLiveJson,
   freshFallbackResponse,
@@ -24,14 +25,17 @@ import {
 export async function onRequestGet({ request, env }) {
   try {
     const body = await fetchLiveJson(RAW_URL);
-    return new Response(body, {
+    return new Response(JSON.stringify(priceCatalog(JSON.parse(body))), {
       headers: freshJsonHeaders('X-Products-Source', 'github-live'),
     });
   } catch (e) {
     // fall through to the static copy
   }
   const fallback = await env.ASSETS.fetch(request);
-  return freshFallbackResponse(fallback, 'X-Products-Source');
+  if (!fallback.ok) return freshFallbackResponse(fallback, 'X-Products-Source');
+  return new Response(JSON.stringify(priceCatalog(await fallback.json())), {
+    headers: freshJsonHeaders('X-Products-Source', 'static-fallback'),
+  });
 }
 
 // `curl -I` (HEAD) also goes through the proxy — same headers, no body.

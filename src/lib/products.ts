@@ -15,7 +15,7 @@ type HomePick = { category: string; name: string };
 const homePicks: HomePick[] = [
   { category: "ai", name: "ChatGPT Plus" },
   { category: "streaming", name: "Netflix (TV Plan)" },
-  { category: "music", name: "Spotify (Canada Region)" },
+  { category: "music", name: "Spotify Random Region" },
   { category: "ai", name: "Gemini AI" },
   { category: "creative-work", name: "Duolingo Super" },
   { category: "creative-work", name: "Zoom Pro" },
@@ -30,7 +30,7 @@ function minimumAvailablePrice(product: CategoryProduct): string {
     })
     .filter((price): price is number => price !== null);
 
-  if (prices.length === 0) return "Contact store";
+  if (prices.length === 0) return product.plans.every(p => p.soldOut) ? "Out of stock" : "Contact store";
   return `From ${Math.min(...prices).toLocaleString("en-US")} Ks`;
 }
 

@@ -339,11 +339,18 @@ export async function onRequestPost(context) {
     const productId = clean(form.get('product_id'), 60);
     // Myanmar Vless Key is retired, including stale forms and old plan URLs.
     if (productId === 'myanmar-vless') return json({ ok: false, error: 'Myanmar Vless Key is no longer available.' }, 409);
-    if (['stealthwriter', 'perplexity', 'manus', 'gamma'].includes(productId.toLowerCase()) ||
-        /^(?:stealth[ -]?writer|perplexity|manus|gamma)\b/i.test(product)) {
+    if (['stealthwriter', 'perplexity', 'manus', 'gamma', 'spotify_individual', 'spotify_canada'].includes(productId.toLowerCase()) ||
+        /^(?:stealth[ -]?writer|perplexity|manus|gamma|spotify[ _(-]+(?:individual|canada|ca))\b/i.test(product)) {
       return json({ ok: false, error: 'This product is no longer available.' }, 409);
     }
     const planId = clean(form.get('plan_id'), 60);
+    if (['spotify_random_region', 'express_vpn', 'express_pc', 'express_phone'].includes(productId.toLowerCase()) ||
+        /^(?:express[ _-]*vpn|spotify[ _-]+random[ _-]+region)\b/i.test(product)) {
+      return json({
+        ok: false,
+        error: 'This plan uses Telegram auto delivery. If you already paid, contact support with your receipt. Do not pay twice.',
+      }, 409);
+    }
     const availablePlans = {
       gemini: ['pro_3_months_ready'],
       capcut: ['whole_acc_1_month'],

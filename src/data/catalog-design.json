@@ -317,16 +317,16 @@
         "desc": "Fast, reliable VPN for one device.",
         "initials": "EV",
         "brand": "#DA3940",
-        "from": "from 20,000 Ks",
+        "from": "from 28,000 Ks",
         "plans": [
           {
             "label": "6 Months - one device",
-            "price": "20,000 Ks",
+            "price": "28,000 Ks",
             "catalogPlanId": "6_months"
           },
           {
             "label": "1 Year - one device",
-            "price": "35,000 Ks",
+            "price": "45,000 Ks",
             "catalogPlanId": "1_year"
           }
         ],
@@ -561,8 +561,8 @@
         "catalogId": "spotify_us"
       },
       {
-        "name": "Spotify (Canada Region)",
-        "desc": "Premium plan on a Canada region account.",
+        "name": "Spotify Random Region",
+        "desc": "A ready-made Premium account with a randomly assigned region.",
         "logo": "/logos/spotify.svg",
         "brand": "#1DB954",
         "from": "from 20,000 Ks",
@@ -578,7 +578,7 @@
             "catalogPlanId": "6_months"
           }
         ],
-        "catalogId": "spotify_canada"
+        "catalogId": "spotify_random_region"
       },
       {
         "name": "SoundCloud",

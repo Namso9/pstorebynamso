@@ -1,3 +1,9 @@
+2026-12-29 Spotify Random Region and Express VPN. The public catalog holds
+regular prices and separate promotion dates. Show 30% off through Dec 31
+in Yangon. Telegram handles these account deliveries. Keep retired Spotify
+checkout links closed, preserve US plans and run qa/music-vpn-check.cjs
+against the matching panel catalog before release.
+
 2026-12-22 Four AI products retired across listings, FAQs, search, popular
 items and order handling. The panel publishes the matching catalog.
 

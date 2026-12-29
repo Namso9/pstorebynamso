@@ -77,3 +77,9 @@
 /images/perplexity.svg /images/brand-logo.png 301
 /product-logos/stealthwriter.webp /images/brand-logo.png 301
 /images/stealthwriter.webp /images/brand-logo.png 301
+
+# Retired product pages only. Old checkout IDs must fail.
+/product/spotify-individual /category/music/ 301
+/product/spotify-individual/ /category/music/ 301
+/product/spotify-canada-region /product/spotify-random-region/ 301
+/product/spotify-canada-region/ /product/spotify-random-region/ 301

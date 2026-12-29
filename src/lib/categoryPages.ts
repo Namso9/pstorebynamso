@@ -8,6 +8,8 @@ export type ProductPlan = {
   id: string;
   label: string;
   price: string;
+  regularPrice?: string;
+  botAuto?: boolean;
   soldOut?: boolean;
   contact?: boolean;
   bot?: boolean;
@@ -50,6 +52,8 @@ export function buildCategoryPages(catalog: CatalogData): CategoryPage[] {
         label: p.id === "xvpn" && plan.desc ? `${plan.name} - ${plan.desc}` :
           p.id === "short_drama" ? plan.name : visual?.plans.find(item => item.catalogPlanId === plan.id)?.label || plan.name,
         price: isAskPricePlan(plan) ? 'Contact store' : plan.price || 'Contact store',
+        regularPrice: plan.regularPrice,
+        botAuto: plan.delivery === "bot_auto",
         soldOut: plan.stock === false,
         contact: isAskPricePlan(plan),
         bot: plan.bot === true,
@@ -62,7 +66,7 @@ export function buildCategoryPages(catalog: CatalogData): CategoryPage[] {
       return {
         id:p.id, slug:p.id === 'duolingocrack' ? 'duolingo-crack-acc-plan' : p.id === 'happ' ? 'hiddify-v2box-v2ray' : slugify(visual?.name || reference?.name || p.name), name:p.id === "express_vpn" ? p.name : visual?.name || p.name, desc:visual?.desc || p.subtitle,
         logo:visual ? productImages[visual.name] || visual.logo : '/' + p.image.replace(/^\//, ''), initials:visual?.initials, brand:visual?.brand || '#555555', plans,
-        from:plans.length === 0 ? 'Out of stock' : prices.length ? `From ${Math.min(...prices).toLocaleString('en-US')} Ks` : 'Contact store',
+        from:plans.length === 0 || plans.every(p => p.soldOut) ? 'Out of stock' : prices.length ? `From ${Math.min(...prices).toLocaleString('en-US')} Ks` : 'Contact store',
       };
     }).sort((a, b) => {
       const position = (id: string) => {
