@@ -155,52 +155,43 @@
       ]
     },
     {
-      "id": "spotify_canada",
+      "id": "spotify_random_region",
       "category": "music-apps",
-      "name": "Spotify CANADA Region",
+      "name": "Spotify Random Region",
       "subtitle": "Premium",
       "image": "images/spotify.svg",
       "imageClass": "app-info",
-      "modalTitle": "Spotify CANADA Region",
+      "modalTitle": "Spotify Random Region",
       "plans": [
         {
           "name": "3 Months",
           "desc": "Premium Plan",
           "price": "20,000 Ks",
           "id": "3_months",
-          "bot": true
+          "bot": true,
+          "delivery": "bot_auto",
+          "promotion": {
+            "start": "2026-12-29T00:00:00+06:30",
+            "end": "2027-01-01T00:00:00+06:30",
+            "percent": 30,
+            "regular": 20000
+          },
+          "stock": false
         },
         {
           "name": "6 Months",
           "desc": "Premium Plan",
           "price": "35,000 Ks",
           "id": "6_months",
-          "bot": true
-        }
-      ]
-    },
-    {
-      "id": "spotify_individual",
-      "category": "music-apps",
-      "name": "Spotify Individual",
-      "subtitle": "us,ca,asia mix region",
-      "image": "images/spotify.svg",
-      "imageClass": "app-info",
-      "modalTitle": "Spotify Individual",
-      "plans": [
-        {
-          "name": "3 Months",
-          "desc": "Individual Plan",
-          "price": "20,000 Ks",
-          "id": "3_months",
-          "bot": true
-        },
-        {
-          "name": "6 Months",
-          "desc": "Individual Plan",
-          "price": "35,000 Ks",
-          "id": "6_months",
-          "bot": true
+          "bot": true,
+          "delivery": "bot_auto",
+          "promotion": {
+            "start": "2026-12-29T00:00:00+06:30",
+            "end": "2027-01-01T00:00:00+06:30",
+            "percent": 30,
+            "regular": 35000
+          },
+          "stock": false
         }
       ]
     },
@@ -729,14 +720,28 @@
           "desc": "One Device",
           "price": "28,000 Ks",
           "id": "6_months",
-          "bot": true
+          "bot": true,
+          "delivery": "bot_auto",
+          "promotion": {
+            "start": "2026-12-29T00:00:00+06:30",
+            "end": "2027-01-01T00:00:00+06:30",
+            "percent": 30,
+            "regular": 28000
+          }
         },
         {
           "name": "1 Year",
           "desc": "One Device",
           "price": "45,000 Ks",
           "id": "1_year",
-          "bot": true
+          "bot": true,
+          "delivery": "bot_auto",
+          "promotion": {
+            "start": "2026-12-29T00:00:00+06:30",
+            "end": "2027-01-01T00:00:00+06:30",
+            "percent": 30,
+            "regular": 45000
+          }
         }
       ]
     },
