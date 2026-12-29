@@ -113,15 +113,19 @@
     "title": "Frequently Asked Questions",
     "items": [
       {
-        "q": "Spotify US နဲ့ Canada ကဘာကွာလဲ?",
-        "a_html": "<p>\nSpotify US က Premium ပြန်ပြုတ်တာနည်းပါတယ်။ Canada ကတော့ Premium ပြန်ပြုတ်တတ်ပါတယ်။\n\n✔ Warranty ပါဝင်ခြင်း: ဘယ် Region ယူယူ Premium ပြုတ်ရင် ပြန်လုပ်ပေးပါတယ်၊ Warranty အပြည့်အဝ ပါပါတယ်ဗျ။\n        </p>"
+        "q": "What does Spotify Random Region mean?",
+        "a_html": "<p>You receive a ready-made Premium account. Its region is assigned at random. Choose Spotify US Region if you need a US account.</p>"
       },
       {
-        "q": "Spotify ဝယ်ရင်ဘာတွေပေးရမလဲ?",
+        "q": "What do I need for Spotify Random Region?",
+        "a_html": "<p>No personal login is needed. The Telegram bot sends your account details after a successful purchase.</p>"
+      },
+      {
+        "q": "Spotify US Region ဝယ်ရင်ဘာတွေပေးရမလဲ?",
         "a_html": "<p>\n• ကိုယ်ပိုင် Mail နဲ့ယူချင်ရင် Spotify Mail နဲ့ Password ပေးဖို့လိုပါတယ်။\n• ဒီဘက်က Mail နဲ့ယူမယ်ဆိုရင်တော့ ဘာမှပေးစရာမလိုပါ။\n\nℹ️ အရင်သုံးနေကျ Spotify acc ရဲ့ Playlist တွေကို အသစ်ထဲကူးပေးရမယ်ဆိုရင် Acc အဟောင်းရဲ့ Spotify Mail နဲ့ Password လိုပါမယ်။\n        </p>"
       },
       {
-        "q": "Spotify က မိမိ အကောင့်နဲ့ရလား?",
+        "q": "Spotify US Region က မိမိ အကောင့်နဲ့ရလား?",
         "a_html": "<p>ရပါတယ်ဗျ။ ဒါပေမယ့် ကျတော်တို့လက်ရှိရောင်းပေးတာက Family Plan ပါ။\nFamily Plan ရဲ့သဘောအရ တစ်နှစ်ကို နှစ်ခါ Join လို့ရပါတယ်။\n\n⚠️ Limit ပြည့်နေခဲ့ရင်:\nမိမိအကောင့်က နှစ်ခါ Join ဖူးထားလို့ Limit ထိနေရင် ကျတော်တို့ဘက်က Mail တစ်ခုနဲ့ အကောင့်အသစ်ဖွင့်ပေးပါမယ်။\nပြီးရင် Playlist တွေ အကုန်ပြန်ကူးထည့်ပေးပါတယ်။</p>"
       },
       {
