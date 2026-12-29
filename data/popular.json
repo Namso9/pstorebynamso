@@ -4,11 +4,11 @@
   "items": [
     "hbomax",
     "spotify_individual",
+    "chatgpt",
     "happ",
     "spotify_us",
+    "telegram",
     "youtube_premium",
-    "chatgpt",
-    "netflix_phone",
-    "telegram"
+    "netflix_phone"
   ]
 }
