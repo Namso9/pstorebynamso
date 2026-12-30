@@ -664,7 +664,7 @@
           "desc": "Our Mail (Private Acc)",
           "price": "41,000 Ks",
           "id": "30_days_warranty",
-          "stock": false
+          "bot": true
         }
       ]
     },
