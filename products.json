@@ -175,7 +175,8 @@
             "end": "2027-01-01T00:00:00+06:30",
             "percent": 30,
             "regular": 20000
-          }
+          },
+          "stock": false
         },
         {
           "name": "6 Months",
@@ -189,7 +190,8 @@
             "end": "2027-01-01T00:00:00+06:30",
             "percent": 30,
             "regular": 35000
-          }
+          },
+          "stock": false
         }
       ]
     },
