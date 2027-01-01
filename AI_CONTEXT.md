@@ -1,3 +1,7 @@
+2027-01-01 Spotify Random Region uses manual delivery for both durations.
+Keep the former auto links closed. Express VPN remains Telegram-only.
+Test both checkout paths with qa/music-vpn-check.cjs and the panel export.
+
 2026-12-29 Spotify Random Region and Express VPN. The public catalog holds
 regular prices and separate promotion dates. Show 30% off through Dec 31
 in Yangon. Telegram handles these account deliveries. Keep retired Spotify

@@ -10,6 +10,7 @@ export type ProductPlan = {
   price: string;
   regularPrice?: string;
   botAuto?: boolean;
+  manual?: boolean;
   soldOut?: boolean;
   contact?: boolean;
   bot?: boolean;
@@ -54,6 +55,7 @@ export function buildCategoryPages(catalog: CatalogData): CategoryPage[] {
         price: isAskPricePlan(plan) ? 'Contact store' : plan.price || 'Contact store',
         regularPrice: plan.regularPrice,
         botAuto: plan.delivery === "bot_auto",
+        manual: plan.delivery === "manual",
         soldOut: plan.stock === false,
         contact: isAskPricePlan(plan),
         bot: plan.bot === true,

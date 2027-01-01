@@ -344,8 +344,16 @@ export async function onRequestPost(context) {
       return json({ ok: false, error: 'This product is no longer available.' }, 409);
     }
     const planId = clean(form.get('plan_id'), 60);
-    if (['spotify_random_region', 'express_vpn', 'express_pc', 'express_phone'].includes(productId.toLowerCase()) ||
-        /^(?:express[ _-]*vpn|spotify[ _-]+random[ _-]+region)\b/i.test(product)) {
+    const randomSpotify = /^spotify[ _-]+random[ _-]+region\b/i.test(product);
+    if (productId.toLowerCase() === 'spotify_random_region' || randomSpotify) {
+      const manual = /^([36])_months_manual$/.exec(planId);
+      const term = /\b(\d+) months\b/i.exec(product);
+      if (productId !== 'spotify_random_region' || !randomSpotify || !manual || term?.[1] !== manual[1]) {
+        return json({ ok: false, error: 'This Spotify plan is unavailable. Choose a current manual plan.' }, 409);
+      }
+    }
+    if (['express_vpn', 'express_pc', 'express_phone'].includes(productId.toLowerCase()) ||
+        /^express[ _-]*vpn\b/i.test(product)) {
       return json({
         ok: false,
         error: 'This plan uses Telegram auto delivery. If you already paid, contact support with your receipt. Do not pay twice.',

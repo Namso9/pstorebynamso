@@ -280,7 +280,11 @@
         // esc() the final href before it touches innerHTML.
         var start = encodeURIComponent((s.deepLinkPrefix || 'buy') + '-' + product.id + '-' + plan.id);
         var tgHref = 'https://t.me/' + encodeURIComponent(s.botUsername) + '?start=' + start;
-        botHtml =
+        if (plan.delivery === 'manual') {
+          botHtml = '<a class="checkout-opt checkout-opt--bot" href="' + esc(tgHref) + '" target="_blank" rel="noopener">' +
+            '<div class="checkout-opt-main">Order in Telegram</div>' +
+            '<div class="checkout-opt-sub">Manual delivery by an admin after payment</div></a>';
+        } else botHtml =
           '<a class="checkout-opt checkout-opt--bot" href="' + esc(tgHref) + '" target="_blank" rel="noopener">' +
           '<div class="checkout-opt-main"><i class="fa-brands fa-telegram"></i> Telegram Bot ကနေ ဝယ်မည်</div>' +
           '<div class="checkout-opt-sub">အမြန်ဆုံး · auto delivery · wallet/VIP အကျိုးရ (Recommended)</div></a>';
@@ -476,6 +480,10 @@
       host.style.display = '';
       // Cloudflare Pages serves clean URLs too — match /order and /order.html
       // (end-anchored so unrelated paths containing 'order' don't hit this).
+      if (pid === 'spotify_random_region' && (plid === '3_months' || plid === '6_months')) {
+        host.textContent = 'This plan is unavailable. Choose a current Spotify plan.';
+        return;
+      }
       if (plan && plan.delivery === 'bot_auto') {
         location.replace('/order/?product=' + encodeURIComponent(pid) + '&plan=' + encodeURIComponent(plid));
         return;

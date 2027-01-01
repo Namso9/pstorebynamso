@@ -568,14 +568,14 @@
         "from": "from 20,000 Ks",
         "plans": [
           {
-            "label": "3 Months - Premium plan",
+            "label": "3 Months - Manual delivery",
             "price": "20,000 Ks",
-            "catalogPlanId": "3_months"
+            "catalogPlanId": "3_months_manual"
           },
           {
-            "label": "6 Months - Premium plan",
+            "label": "6 Months - Manual delivery",
             "price": "35,000 Ks",
-            "catalogPlanId": "6_months"
+            "catalogPlanId": "6_months_manual"
           }
         ],
         "catalogId": "spotify_random_region"

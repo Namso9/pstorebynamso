@@ -25,7 +25,7 @@ export type CatalogPlan = {
   desc?: string;
   price?: string;
   regularPrice?: string;
-  delivery?: "bot_auto";
+  delivery?: "bot_auto" | "manual";
   promotion?: { start: string; end: string; percent: number; regular: number };
   bot?: boolean;
   contact?: boolean;

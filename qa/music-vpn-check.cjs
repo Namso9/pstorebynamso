@@ -19,9 +19,11 @@ const { renderToStaticMarkup } = require('react-dom/server');
 const React = require('react');
 const source = JSON.parse(fs.readFileSync('products.json', 'utf8'));
 const cutoff = Date.parse('2026-12-31T17:30:00Z');
+const manual = [
+  ['spotify_random_region', '3_months_manual', '20,000 Ks'],
+  ['spotify_random_region', '6_months_manual', '35,000 Ks'],
+];
 const cases = [
-  ['spotify_random_region', '3_months', '20,000 Ks', '14,000 Ks'],
-  ['spotify_random_region', '6_months', '35,000 Ks', '24,500 Ks'],
   ['express_vpn', '6_months', '28,000 Ks', '19,600 Ks'],
   ['express_vpn', '1_year', '45,000 Ks', '31,500 Ks'],
 ];
@@ -66,10 +68,23 @@ for (const [product, id, regular, price] of cases) {
   const restored = render(product, id);
   assert(!restored.includes('30% OFF') && restored.includes(regular));
 }
-const retired = ['spotify_individual','spotify_canada'];
+for (const [product, id, price] of manual) {
+  const { plan } = resolveCatalogSelection(catalog, product, id);
+  assert.equal(plan.price, price);
+  assert.equal(plan.delivery, 'manual');
+  assert.equal(plan.promotion, undefined);
+  assert.notEqual(plan.stock, false);
+  const link = telegramCheckoutHref(source.settings, product, id);
+  const html = render(product, id);
+  assert(link.endsWith('start=buy-' + product + '-' + id));
+  assert(html.includes(link) && html.includes(price) && html.includes('Manual delivery'));
+  assert(html.includes('name="screenshot"') && !html.includes('Automatic delivery'));
+  assert(!html.includes('30% OFF') && !html.includes('name="customer_pw"'));
+}
+const retired = ['spotify_individual','spotify_canada','spotify_random_region'];
 for (const product of retired) {
   for (const plan of ['3_months','6_months']) {
-    assert.equal(resolveCatalogSelection(source, product, plan), null);
+    assert.equal(resolveCatalogSelection(source, product, plan)?.plan, undefined);
     assert(render(product,plan).includes('This plan is unavailable.'));
   }
 }
@@ -104,6 +119,51 @@ async function checkRequests() {
       assert.equal(response.status,409);
       assert.match((await response.json()).error,/Do not pay twice/);
     }
+    for (const [product, id, price] of manual) {
+      const label = 'Spotify Random Region - ' + id[0] + ' Months - Manual delivery - ' + price;
+      const form = new FormData();
+      form.set('product_id',product);
+      form.set('plan_id',id);
+      form.set('product',label.replace(id[0] + ' Months', '12 Months'));
+      form.set('payment','Fixture');
+      form.set('contact_method','viber');
+      form.set('contact','09000000000');
+      form.set('screenshot',new Blob(['sample'], {type:'image/png'}),'fixture.png');
+      const jobs = [];
+      const submit = () => onRequestPost({
+        request:new Request('https://fixture.invalid/api/order', {
+          method:'POST',body:form,headers:{Origin:'https://fixture.invalid'}
+        }),
+        env:{BOT_TOKEN:'fixture', ADMIN_CHAT_ID:'fixture', PANEL_INGEST_URL:'https://fixture.invalid/panel',
+             PANEL_INGEST_TOKEN:'fixture'},
+        waitUntil:job=>jobs.push(job),
+      });
+      assert.equal((await submit()).status,409);
+      assert.equal(requests,0);
+      let caption, mirror;
+      global.fetch = async (url, options) => {
+        if (url === 'https://fixture.invalid/panel') {
+          mirror=JSON.parse(options.body);
+          return Response.json({ok:true,id:11});
+        }
+        if (url.endsWith('/sendPhoto')) {
+          caption=options.body.get('caption');
+          return Response.json({ok:true,result:{message_id:22,photo:[{file_id:'fixture'}]}});
+        }
+        if (url.endsWith('/editMessageReplyMarkup')) return Response.json({ok:true});
+        return Response.json(source);
+      };
+      form.set('product',label);
+      const response = await submit();
+      assert.equal(response.status,200);
+      assert((await response.json()).ok);
+      await Promise.all(jobs);
+      assert(caption.includes(label));
+      assert.equal(mirror.product_id,product);
+      assert.equal(mirror.plan_id,id);
+      assert.equal(mirror.oos,false);
+      global.fetch = async () => { requests++; throw Error('Unexpected request'); };
+    }
     assert.equal(requests,0);
     for (const live of [true, false]) {
       global.fetch = async () => live ? Response.json(source) : new Response('offline',{status:503});
@@ -118,6 +178,6 @@ async function checkRequests() {
     global.fetch=fetch;
     Date.now=now;
   }
-  console.log('PASS: 4 offer links and expiry, live and fallback, stock, 4 retired links, stale forms and API rejection.');
+  console.log('PASS: 2 manual receipt orders, 2 auto offers and expiry, live and fallback, 6 retired links, stale forms and API rejection.');
 }
 checkRequests().catch(err=>{console.error(err);process.exitCode=1;});
