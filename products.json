@@ -165,33 +165,19 @@
       "plans": [
         {
           "name": "3 Months",
-          "desc": "Premium Plan",
+          "desc": "Manual delivery",
           "price": "20,000 Ks",
-          "id": "3_months",
+          "id": "3_months_manual",
           "bot": true,
-          "delivery": "bot_auto",
-          "promotion": {
-            "start": "2026-12-29T00:00:00+06:30",
-            "end": "2027-01-01T00:00:00+06:30",
-            "percent": 30,
-            "regular": 20000
-          },
-          "stock": false
+          "delivery": "manual"
         },
         {
           "name": "6 Months",
-          "desc": "Premium Plan",
+          "desc": "Manual delivery",
           "price": "35,000 Ks",
-          "id": "6_months",
+          "id": "6_months_manual",
           "bot": true,
-          "delivery": "bot_auto",
-          "promotion": {
-            "start": "2026-12-29T00:00:00+06:30",
-            "end": "2027-01-01T00:00:00+06:30",
-            "percent": 30,
-            "regular": 35000
-          },
-          "stock": false
+          "delivery": "manual"
         }
       ]
     },
