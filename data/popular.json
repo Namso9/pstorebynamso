@@ -3,11 +3,11 @@
   "window_days": 7,
   "items": [
     "chatgpt",
-    "happ",
-    "spotify_us",
     "spotify_random_region",
-    "hbomax",
+    "spotify_us",
+    "happ",
     "coursera",
+    "hbomax",
     "grok",
     "proton"
   ]
