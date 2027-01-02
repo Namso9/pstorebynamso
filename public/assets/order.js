@@ -124,6 +124,8 @@
           var p = allProducts.find(function (x) { return x.id === pid; });
           if (!p) return;
           var plan = (p.plans || []).find(function (x) { return x.id === q.get('plan'); });
+          if (plan && pid === 'spotify_random_region' && plan.delivery === 'manual') plan.desc = 'Premium Plan';
+          if (plan && pid === 'coursera' && plan.id === '3_months') plan.desc = 'Ready Made Acc';
           productInput.value = p.name + (plan
             ? ' — ' + plan.name + (plan.desc ? ' · ' + plan.desc : '') + (plan.price ? ' (' + plan.price + ')' : '')
             : '');

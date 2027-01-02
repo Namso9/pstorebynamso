@@ -349,7 +349,7 @@ export async function onRequestPost(context) {
       const manual = /^([36])_months_manual$/.exec(planId);
       const term = /\b(\d+) months\b/i.exec(product);
       if (productId !== 'spotify_random_region' || !randomSpotify || !manual || term?.[1] !== manual[1]) {
-        return json({ ok: false, error: 'This Spotify plan is unavailable. Choose a current manual plan.' }, 409);
+        return json({ ok: false, error: 'This Spotify plan is unavailable. Choose a current plan.' }, 409);
       }
     }
     if (['express_vpn', 'express_pc', 'express_phone'].includes(productId.toLowerCase()) ||

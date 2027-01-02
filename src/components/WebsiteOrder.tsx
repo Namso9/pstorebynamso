@@ -222,7 +222,7 @@ export default function WebsiteOrder() {
             <label>Product<select name="product_id" required value={slug} onChange={event => { const next=detailProducts.find(p=>p.slug===event.target.value); setChoice({slug:event.target.value,planId:next?.product.plans[0]?.id || ""}); setBaseline(null); setEngaged(false); }}><option value="">Choose a product</option>{detailProducts.map(p => <option value={p.slug} key={p.slug} disabled={!p.product.plans.length}>{p.product.name}{!p.product.plans.length ? " - Out of stock" : ""}</option>)}</select></label>
             {item && item.product.plans.length>0 && <label>Plan<select name="plan_id" value={planId} onChange={event => { setChoice({slug,planId:event.target.value}); setBaseline(null); setEngaged(false); }}>{item.product.plans.map((p) => <option key={p.id} value={p.id} disabled={p.soldOut}>{p.label} - {p.price}{p.soldOut ? " (Out of stock)" : ""}</option>)}</select></label>}
             {order && <p className="order-total">Total <PlanPrice plan={order.plan} /></p>}
-            {order?.plan.manual && available && <p className="order-notice">
+            {order?.plan.manual && productId !== "spotify_random_region" && available && <p className="order-notice">
               Manual delivery. An admin will send your account details privately after confirming payment.
             </p>}
             {order?.plan.soldOut && <p role="status">This plan is out of stock. Please choose another plan.</p>}

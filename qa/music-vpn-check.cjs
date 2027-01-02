@@ -77,10 +77,12 @@ for (const [product, id, price] of manual) {
   const link = telegramCheckoutHref(source.settings, product, id);
   const html = render(product, id);
   assert(link.endsWith('start=buy-' + product + '-' + id));
-  assert(html.includes(link) && html.includes(price) && html.includes('Manual delivery'));
+  assert(html.includes(link) && html.includes(price) && html.includes('Months - Premium plan') && !html.includes('Manual delivery'));
   assert(html.includes('name="screenshot"') && !html.includes('Automatic delivery'));
   assert(!html.includes('30% OFF') && !html.includes('name="customer_pw"'));
 }
+assert.equal(resolveCatalogSelection(source, 'coursera', '3_months').plan.desc, 'Ready Made Acc');
+assert(render('coursera', '3_months').includes('3 Months - Ready Made Acc'));
 const retired = ['spotify_individual','spotify_canada','spotify_random_region'];
 for (const product of retired) {
   for (const plan of ['3_months','6_months']) {
@@ -120,7 +122,7 @@ async function checkRequests() {
       assert.match((await response.json()).error,/Do not pay twice/);
     }
     for (const [product, id, price] of manual) {
-      const label = 'Spotify Random Region - ' + id[0] + ' Months - Manual delivery - ' + price;
+      const label = 'Spotify Random Region - ' + id[0] + ' Months - Premium plan - ' + price;
       const form = new FormData();
       form.set('product_id',product);
       form.set('plan_id',id);

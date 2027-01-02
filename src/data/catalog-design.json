@@ -568,12 +568,12 @@
         "from": "from 20,000 Ks",
         "plans": [
           {
-            "label": "3 Months - Manual delivery",
+            "label": "3 Months - Premium plan",
             "price": "20,000 Ks",
             "catalogPlanId": "3_months_manual"
           },
           {
-            "label": "6 Months - Manual delivery",
+            "label": "6 Months - Premium plan",
             "price": "35,000 Ks",
             "catalogPlanId": "6_months_manual"
           }
@@ -922,13 +922,13 @@
       },
       {
         "name": "Coursera Plus",
-        "desc": "Courses and certificates, mail and password included.",
+        "desc": "Courses and certificates with a ready-made account.",
         "initials": "C",
         "brand": "#0056D2",
         "from": "30,000 Ks",
         "plans": [
           {
-            "label": "3 Months - mail & password",
+            "label": "3 Months - Ready Made Acc",
             "price": "30,000 Ks",
             "catalogPlanId": "3_months"
           }

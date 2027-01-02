@@ -1,3 +1,6 @@
+2027-01-02 Web labels match Spotify US for Random Region and show Ready Made Acc
+for Coursera Plus. Preserve current checkout IDs and fulfillment.
+
 2027-01-01 Spotify Random Region uses manual delivery for both durations.
 Keep the former auto links closed. Express VPN remains Telegram-only.
 Test both checkout paths with qa/music-vpn-check.cjs and the panel export.

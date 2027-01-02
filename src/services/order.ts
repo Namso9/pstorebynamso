@@ -32,9 +32,15 @@ export function resolveCatalogSelection(
   const entry = product.plans.find(
     (item) => isCatalogPlan(item) && item.id === planId,
   );
+  let plan = entry && isCatalogPlan(entry) ? entry : undefined;
+  if (plan && productId === "spotify_random_region" && plan.delivery === "manual") {
+    plan = { ...plan, desc: "Premium Plan" };
+  } else if (plan && productId === "coursera" && planId === "3_months") {
+    plan = { ...plan, desc: "Ready Made Acc" };
+  }
   return {
     product,
-    plan: entry && isCatalogPlan(entry) ? entry : undefined,
+    plan,
   };
 }
 

@@ -20,7 +20,14 @@
     dataTime = Date.now();
     dataPromise = fetch('products.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('products.json load failed'); return r.json(); })
-      .then(function (d) { DATA = d; return d; })
+      .then(function (d) {
+        (d.products || []).forEach(function (product) {
+          (product.plans || []).forEach(function (plan) {
+            if (product.id === 'spotify_random_region' && plan.delivery === 'manual') plan.desc = 'Premium Plan';
+            if (product.id === 'coursera' && plan.id === '3_months') plan.desc = 'Ready Made Acc';
+          });
+        });
+        DATA = d; return d; })
       .catch(function (e) {
         console.error(e);
         dataPromise = null; // allow a later retry to refetch
@@ -283,7 +290,7 @@
         if (plan.delivery === 'manual') {
           botHtml = '<a class="checkout-opt checkout-opt--bot" href="' + esc(tgHref) + '" target="_blank" rel="noopener">' +
             '<div class="checkout-opt-main">Order in Telegram</div>' +
-            '<div class="checkout-opt-sub">Manual delivery by an admin after payment</div></a>';
+            '<div class="checkout-opt-sub">' + esc(product.name) + '</div></a>';
         } else botHtml =
           '<a class="checkout-opt checkout-opt--bot" href="' + esc(tgHref) + '" target="_blank" rel="noopener">' +
           '<div class="checkout-opt-main"><i class="fa-brands fa-telegram"></i> Telegram Bot ကနေ ဝယ်မည်</div>' +
